@@ -2,7 +2,7 @@
 // ni le vrai catalogue, ni le vrai panier, ni le localStorage ne sont touchés.
 import { trierCatalogue, trierPar, lireTri } from './tri.js';
 import { formaterPrix, pluriel } from './outils.js';
-import { normaliser, filtrerProduits } from './recherche.js';
+import { normaliser, lireCriteres, chercher, distance, correspondance } from './recherche.js';
 import { nettoyerLignes, calculerTotal, changerQuantite } from './panier.js';
 import { filtrerAvis, creerAvis } from './avis.js';
 import { creerCarte } from './catalogue.js';
@@ -42,6 +42,16 @@ export function lancerTests() {
   const avisPiege = creerAvis({ auteur: '<img src=x onerror=alert(1)>', note: 3, texte: '<script>alert(1)</script>' });
   const cartePiege = creerCarte({ id: 'piege', nom: NOM_PIEGE, prix: 14.9, stock: 0, images: ['gants-nitrile'] });
 
+  // Catalogue d'essai pour la recherche (complété comme les vrais produits).
+  const essaiRecherche = lireProduits([
+    { id: 'lampe', nom: 'Lampe', prix: 20, stock: 3, dateAjout: '2026-01-10', categorie: 'soins' },
+    { id: 'superlampe', nom: 'Superlampe', prix: 80, stock: 0, dateAjout: '2026-05-01', categorie: 'mobilier' },
+    { id: 'lampeur', nom: 'Lampeur', prix: 45, stock: 5, dateAjout: '2026-03-01', categorie: 'soins' },
+    { id: 'lampes', nom: 'Lampes', prix: 60, stock: 2, dateAjout: '2026-02-01', categorie: 'mobilier' }
+  ]);
+  const criteres = (adresse, autres = {}) => ({ ...lireCriteres(new URLSearchParams(adresse)), ...autres });
+  const ids = (liste) => liste.map((produit) => produit.id).join(',');
+
   const tests = [
     ['prix 89,9', formaterPrix(89.9) === '89,90 €'],
     ['prix 24', formaterPrix(24) === '24,00 €'],
@@ -53,7 +63,20 @@ export function lancerTests() {
     ['tri par prix : épuisés à la fin, puis du moins cher au plus cher', parPrix[0].id === 'normal' && parPrix[2].stock === 0 && parPrix[3].stock === 0],
     ['tri inconnu devient recommandé', lireTri('<script>') === 'recommande'],
     ['recherche sans accent', normaliser(' StéThoscope ') === 'stethoscope'],
-    ['prix maximum 50 et disponibles (tableau d’essai)', filtrerProduits(echantillon, { prixMax: 50, dispo: true }).map((p) => p.id).join(',') === 'normal'],
+    ['prix maximum 50 et disponibles (tableau d’essai)', ids(chercher(essaiRecherche, criteres('prixMax=50&disponible=oui'))) === 'lampe,lampeur'],
+    ['adresse : catégorie inventée ignorée', criteres('categorie[]=pirate&categorie[]=soins').categories.join(',') === 'soins'],
+    ['adresse : prix « abc » ignoré', criteres('prixMax=abc').prixMax === Infinity],
+    ['adresse : ordre et tri inventés', criteres('ordre=zzz&tri=<script>').ordre === 'asc' && criteres('tri=<script>').tri === 'pertinence'],
+    ['distance stetoscope / stethoscope = 1', distance('stetoscope', 'stethoscope') === 1],
+    ['rang 1 : exact', correspondance('Otoscope à LED', 'otoscope') === 1],
+    ['rang 2 : un caractère de différence', correspondance('Stéthoscope double pavillon', 'stetoscope') === 2],
+    ['rang 3 : commence par', correspondance('Oxymètre de pouls', 'oxy') === 3],
+    ['rang 4 : contient', correspondance('Tensiomètre de bras', 'iomet') === 4],
+    ['rang 0 : pas de correspondance, recherche vide = 4', correspondance('Gants', 'lampe') === 0 && correspondance('Gants', '') === 4],
+    ['ordre complet de correspondance', ids(chercher(essaiRecherche, criteres('q=lampe'))) === 'lampe,lampes,lampeur,superlampe'],
+    ['tri prix décroissant', ids(chercher(essaiRecherche, criteres('tri=prix&ordre=desc'))) === 'superlampe,lampes,lampeur,lampe'],
+    ['tri nouveauté décroissante', ids(chercher(essaiRecherche, criteres('tri=nouveaute&ordre=desc'))) === 'superlampe,lampeur,lampes,lampe'],
+    ['tri disponibilité : en stock d’abord', chercher(essaiRecherche, criteres('tri=disponibilite')).at(-1).id === 'superlampe'],
     ['panier : doublons fusionnés, lignes invalides ignorées', lignesNettoyees.length === 1 && lignesNettoyees[0].quantite === 3],
     ['panier : total sur un catalogue d’essai', calculerTotal([{ id: 'a', quantite: 2 }, { id: 'b', quantite: 2 }], trouverEssai) === 25],
     ['panier : une quantité vide ou 0 est refusée, pas supprimée', changerQuantite('a', Number('')) === false && changerQuantite('a', 0) === false],
