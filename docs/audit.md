@@ -12,6 +12,9 @@
 | Fiche produit | Adresse inconnue | `?produit=inconnu` affichait le tensiomètre | Message « Produit introuvable » | oui |
 | Fiche produit | Éléments demandés au Jour 1 | Produits similaires absents | Six cartes ajoutées sous les avis | oui |
 | Fiche produit | Validateur | Sections sans titre | Blocs de mise en page en `div`, zone du tableau en `role="region"` nommée par sa légende | oui : 0 erreur, 0 avertissement (hors CSP du validateur) |
+| Fiche produit | Produit inconnu | Les avis restaient sur « Chargement des avis… » | « Pas encore d’avis sur ce produit. » (section Avis cachée) | oui, en fr, en et ar |
+| Toutes | Langues | Contenu des pages resté en français (titres, accueil, carrousel, panier, tableau des tailles, formulaires, titres d’onglet) | `data-i18n` sur ces textes, 90 clés ajoutées aux 3 dictionnaires | oui : en anglais, plus aucun texte d’interface en français |
+| Fiche produit | Validateur | `div role="region"` autour du tableau des tailles | `section` natif, avec un titre `h3` | oui |
 
 ## Tests manuels de l’équipe
 

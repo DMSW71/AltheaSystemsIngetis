@@ -10,7 +10,7 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
-    <title>
+    <title data-i18n="titre-page-recherche">
       Recherche - Althéa Systems
     </title>
       <script type="module" src="js/main.js"></script>
@@ -97,60 +97,60 @@
       </nav>
     </header>
     <main id="contenu" class="page">
-      <h1>
+      <h1 data-i18n="recherche-label">
         Rechercher un produit
       </h1>
       <div class="recherche-avancee">
         <form class="facettes" action="recherche.html" method="get">
           <p>
-            <label for="titre">Titre du produit</label>
+            <label for="titre" data-i18n="label-titre">Titre du produit</label>
             <input id="titre" name="titre" type="search">
           </p>
           <p>
-            <label for="description">Description</label>
+            <label for="description" data-i18n="label-description">Description</label>
             <input id="description" name="description" type="search">
           </p>
           <p>
-            <label for="caracteristique">Caractéristique</label>
+            <label for="caracteristique" data-i18n="label-caracteristique">Caractéristique</label>
             <input id="caracteristique" name="caracteristique" type="search">
           </p>
           <fieldset>
-            <legend>Prix en euros</legend>
-            <p><label for="prixMin">Minimum</label><input id="prixMin" name="prixMin" type="number" min="0"></p>
-            <p><label for="prixMax">Maximum</label><input id="prixMax" name="prixMax" type="number" min="0"></p>
+            <legend data-i18n="prix-euros">Prix en euros</legend>
+            <p><label for="prixMin" data-i18n="prix-min">Minimum</label><input id="prixMin" name="prixMin" type="number" min="0"></p>
+            <p><label for="prixMax" data-i18n="prix-max">Maximum</label><input id="prixMax" name="prixMax" type="number" min="0"></p>
           </fieldset>
           <fieldset>
-            <legend>Catégories</legend>
-            <p><input id="cat-diagnostic" name="categorie[]" value="diagnostic" type="checkbox"><label for="cat-diagnostic">Diagnostic</label></p>
-            <p><input id="cat-soins" name="categorie[]" value="soins" type="checkbox"><label for="cat-soins">Soins</label></p>
-            <p><input id="cat-mobilier" name="categorie[]" value="mobilier" type="checkbox"><label for="cat-mobilier">Mobilier</label></p>
-            <p><input id="cat-consommables" name="categorie[]" value="consommables" type="checkbox"><label for="cat-consommables">Consommables</label></p>
+            <legend data-i18n="categories">Catégories</legend>
+            <p><input id="cat-diagnostic" name="categorie[]" value="diagnostic" type="checkbox"><label for="cat-diagnostic" data-i18n="nav-diagnostic">Diagnostic</label></p>
+            <p><input id="cat-soins" name="categorie[]" value="soins" type="checkbox"><label for="cat-soins" data-i18n="nav-soins">Soins</label></p>
+            <p><input id="cat-mobilier" name="categorie[]" value="mobilier" type="checkbox"><label for="cat-mobilier" data-i18n="nav-mobilier">Mobilier</label></p>
+            <p><input id="cat-consommables" name="categorie[]" value="consommables" type="checkbox"><label for="cat-consommables" data-i18n="nav-consommables">Consommables</label></p>
           </fieldset>
           <p>
             <input id="disponible" name="disponible" value="oui" type="checkbox">
-            <label for="disponible">Disponibles seulement</label>
+            <label for="disponible" data-i18n="dispo-seulement">Disponibles seulement</label>
           </p>
           <p>
-            <label for="tri">Trier par</label>
+            <label for="tri" data-i18n="trier-par">Trier par</label>
             <select id="tri" name="tri">
-              <option value="pertinence">Pertinence</option>
-              <option value="prix">Prix</option>
-              <option value="nouveaute">Nouveauté</option>
-              <option value="disponibilite">Disponibilité</option>
+              <option value="pertinence" data-i18n="tri-pertinence">Pertinence</option>
+              <option value="prix" data-i18n="tri-prix">Prix</option>
+              <option value="nouveaute" data-i18n="tri-nouveaute">Nouveauté</option>
+              <option value="disponibilite" data-i18n="tri-disponibilite">Disponibilité</option>
             </select>
           </p>
           <p>
-            <label for="ordre">Ordre</label>
+            <label for="ordre" data-i18n="ordre">Ordre</label>
             <select id="ordre" name="ordre">
-              <option value="asc">Croissant</option>
-              <option value="desc">Décroissant</option>
+              <option value="asc" data-i18n="ordre-asc">Croissant</option>
+              <option value="desc" data-i18n="ordre-desc">Décroissant</option>
             </select>
           </p>
-          <button class="btn" type="submit">Rechercher</button>
+          <button class="btn" type="submit" data-i18n="recherche-bouton">Rechercher</button>
         </form>
         <section class="resultats">
           <h2 id="titre-resultats">Résultats</h2>
-          <p id="aucun-resultat" hidden>Aucun produit ne correspond à votre recherche.</p>
+          <p id="aucun-resultat" hidden data-i18n="aucun-resultat">Aucun produit ne correspond à votre recherche.</p>
           <p id="message-recherche" aria-live="polite"></p>
           <ul id="resultats-produits" class="produits liste-reset"></ul>
           <nav class="pagination" aria-label="Pages de résultats" data-i18n-label="pagination">
@@ -158,7 +158,7 @@
               <li><a href="recherche.html?page=1" aria-current="page"><span class="visuellement-cache" data-i18n="page">Page </span>1</a></li>
               <li><a href="recherche.html?page=2"><span class="visuellement-cache" data-i18n="page">Page </span>2</a></li>
               <li><a href="recherche.html?page=3"><span class="visuellement-cache" data-i18n="page">Page </span>3</a></li>
-              <li><a href="recherche.html?page=2">Suivant</a></li>
+              <li><a href="recherche.html?page=2" data-i18n="suivant">Suivant</a></li>
             </ul>
           </nav>
         </section>

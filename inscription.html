@@ -10,7 +10,7 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
-    <title>
+    <title data-i18n="titre-page-inscription">
       Créer un compte - Althéa Systems
     </title>
       <script type="module" src="js/main.js"></script>
@@ -97,34 +97,34 @@
       </nav>
     </header>
     <main id="contenu" class="page">
-      <h1>
+      <h1 data-i18n="creer-compte">
         Créer un compte
       </h1>
       <form class="formulaire" action="inscription.html" method="post">
         <div class="resume-erreurs" tabindex="-1" hidden></div>
         <p>
-          <label for="prenom">
+          <label for="prenom" data-i18n="label-prenom">
             Prénom (obligatoire)
           </label>
           <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="50" aria-describedby="erreur-prenom" required>
           <span class="erreur" id="erreur-prenom"></span>
         </p>
         <p>
-          <label for="nom">
+          <label for="nom" data-i18n="label-nom">
             Nom (obligatoire)
           </label>
           <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="50" aria-describedby="erreur-nom" required>
           <span class="erreur" id="erreur-nom"></span>
         </p>
         <p>
-          <label for="courriel">
+          <label for="courriel" data-i18n="label-email">
             Adresse e-mail (obligatoire)
           </label>
           <input id="courriel" name="courriel" type="email" autocomplete="email" maxlength="254" aria-describedby="erreur-courriel" required>
           <span class="erreur" id="erreur-courriel"></span>
         </p>
         <div class="champ">
-          <label for="nouveau-mdp">
+          <label for="nouveau-mdp" data-i18n="label-mdp">
             Mot de passe (obligatoire)
           </label>
           <input id="nouveau-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="8" aria-describedby="regles-mdp erreur-nouveau-mdp" required>
@@ -138,7 +138,7 @@
           <span class="erreur" id="erreur-nouveau-mdp"></span>
         </div>
         <p>
-          <label for="confirmation">
+          <label for="confirmation" data-i18n="label-confirmation">
             Confirmer le mot de passe (obligatoire)
           </label>
           <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" aria-describedby="erreur-confirmation" required>
@@ -147,15 +147,15 @@
         <p>
           <input id="cgu-accepte" name="cgu" type="checkbox" aria-describedby="erreur-cgu-accepte" required>
           <label for="cgu-accepte">
-            J’accepte les
+            <span data-i18n="cgu-debut">J’accepte les</span>
             <a href="index.html#cgu" data-i18n="nav-cgu">
               CGU
             </a>
-            (obligatoire)
+            <span data-i18n="obligatoire">(obligatoire)</span>
           </label>
         </p>
         <span class="erreur" id="erreur-cgu-accepte"></span>
-        <button class="btn" type="submit">
+        <button class="btn" type="submit" data-i18n="creer-mon-compte">
           Créer mon compte
         </button>
         <p id="message-compte" class="message-compte" aria-live="polite"></p>
