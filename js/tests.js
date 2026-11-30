@@ -8,6 +8,7 @@ import { nettoyerLignes, calculerTotal, changerQuantite } from './panier.js';
 import { filtrerAvis, creerAvis } from './avis.js';
 import { creerCarte } from './catalogue.js';
 import { produitValide, lireProduits } from './produits.js';
+import { verifierNom, verifierEmail, verifierMotDePasse, reglesManquantes, verifierInscription } from './validation.js';
 
 const NOM_PIEGE = 'Gants nitrile <img src="x" onerror="alert(1)">';
 
@@ -94,6 +95,22 @@ export function lancerTests() {
     ['produits reçus : valeurs par défaut', (() => {
       const [p] = lireProduits([{ id: 'a', nom: 'A', prix: 1, stock: 2 }]);
       return p.description === '' && p.caracteristiques.length === 0 && p.prioritaire === false;
+    })()],
+    ['formulaire : e-mail sans @ refusé', verifierEmail('nom.exemple.fr') === 'erreur-email' && verifierEmail('nom@exemple.fr') === null],
+    ['formulaire : mot de passe de 7 caractères refusé', reglesManquantes('Abcde1!').includes('regle-longueur')],
+    ['formulaire : « abcdefg1 » refusé (majuscule et caractère spécial manquants)', verifierMotDePasse('abcdefg1') === 'erreur-mdp' && reglesManquantes('abcdefg1').join(',') === 'regle-majuscule,regle-special'],
+    ['formulaire : « Abcdef1! » accepté', verifierMotDePasse('Abcdef1!') === null],
+    ['formulaire : « N’Diaye » accepté, « 12345 » refusé', verifierNom('N’Diaye') === null && verifierNom("N'Diaye") === null && verifierNom('12345') === 'erreur-nom'],
+    ['formulaire : confirmation différente et CGU non cochées', JSON.stringify(verifierInscription({ prenom: 'Ana', nom: 'Diaz', courriel: 'a@b.fr', motdepasse: 'Abcdef1!', confirmation: 'x', cgu: false })) === JSON.stringify({ confirmation: 'erreur-confirmation', cgu: 'erreur-cgu' })],
+    // Si une donnée sensible arrive un jour dans le stockage, ce test passe au rouge.
+    ['stockage : seulement le panier et la langue', (() => {
+      try {
+        const cles = Object.keys(localStorage);
+        return cles.filter((cle) => cle.startsWith('althea')).every((cle) => ['althea-panier', 'althea-langue'].includes(cle))
+          && !cles.some((cle) => /mdp|pass|carte|card|email|courriel/i.test(cle));
+      } catch {
+        return true; // stockage indisponible : rien n'y est gardé
+      }
     })()]
   ];
 

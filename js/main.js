@@ -10,7 +10,7 @@ import { ajouter, CLE, recharger, initialiserPanier } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserVuePanier, afficherPanier } from './vue-panier.js';
 import { lancerTests } from './tests.js';
-import { initialiserCompte } from './compte.js';
+import { initialiserInscription, initialiserConnexion } from './formulaires.js';
 import { t, tn, initialiserLangue } from './langue.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 
@@ -82,7 +82,8 @@ initialiserFiche();
 chargerAvis();
 
 initialiserVuePanier();
-initialiserCompte();
+initialiserInscription();
+initialiserConnexion();
 
 document.querySelectorAll('#liste-produits, #liste-catalogue, #resultats-produits')
   .forEach((liste) => {
