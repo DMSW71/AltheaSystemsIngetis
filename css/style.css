@@ -741,3 +741,9 @@ section,.fiche-images,.fiche-infos,.fiche-description {
   border-inline-start-width:.5rem;
   border-radius:var(--rayon)
 }
+
+/* En arabe, les textes restés en français (contenu des pages, noms des produits) gardent leur sens de lecture :
+   chaque bloc prend le sens de sa première lettre, le point final reste à sa place. */
+[dir="rtl"] :is(h1, h2, h3, p, li, dt, dd, label, legend, caption, th, td) {
+  unicode-bidi:plaintext
+}

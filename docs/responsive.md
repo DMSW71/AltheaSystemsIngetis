@@ -32,6 +32,22 @@ Mesure : chaque page est chargée à la largeur donnée, puis on compare la larg
 | s’arrêter net sur chaque slide (scroll snap) | la pastille de la slide visible (`IntersectionObserver`) |
 | aller à une slide avec les pastilles (liens `#une-1`) | un défilement doux seulement si « moins d’animations » n’est pas demandé |
 
+## En arabe, de droite à gauche (jour 4, étape 13)
+
+Chaque page ouverte avec `?lang=ar` à 360 et 1 280 px, le 30/11/2026.
+
+| Vérification | Résultat |
+|---|---|
+| Débordement horizontal, 8 pages × 2 largeurs | 0 px partout |
+| En-tête en miroir | logo à droite, bouton « القائمة » (Menu) à gauche, recherche alignée à droite |
+| Carrousel | 1re pastille à droite ; « التالي » (Suivant) avance (défilement de −343 px en arabe, +343 px en français) |
+| Catalogue à 1 280 px | grille en miroir : le premier produit est en haut à droite |
+| Formulaires et panier | labels et champs alignés à droite |
+| Propriétés physiques dans le CSS (`left`, `right`, `margin-left`, `text-align: left`) | aucune |
+
+**Ce qui était du mauvais côté :** les textes restés en français (titres et paragraphes des pages, noms des produits) se lisaient de droite à gauche, et le point final passait en tête de ligne (« .de votre pratique »).
+**Correction :** en arabe, chaque bloc de texte prend le sens de sa première lettre (`unicode-bidi: plaintext`). Le français se lit normalement, l’interface traduite reste de droite à gauche. Re-testé : oui.
+
 ## Validateurs (30/11/2026)
 
 - HTML (validator.w3.org) : 0 erreur sur les 8 pages. Les messages « Content Security Policy » du validateur viennent de l’envoi du fichier seul, sans adresse de site : dans le navigateur, la console n’affiche aucune erreur CSP.

@@ -78,5 +78,16 @@
   "sous-total": "Sous-total : {prix}",
   "quantite-panier": "Quantité entre 1 et 99. Pour retirer un article, utilisez le bouton Supprimer.",
   "panier-vide": "Votre panier est vide.",
-  "total": "Total TTC :"
+  "total": "Total TTC :",
+  "logo": "Althéa Systems, accueil",
+  "pied-legal": "Informations légales",
+  "pied-contact": "Contact",
+  "pied-reseaux": "Réseaux sociaux",
+  "a-la-une": "À la une",
+  "carrousel-defiler": "Carrousel, à faire défiler",
+  "choisir-diapositive": "Choisir une diapositive",
+  "diapositive": "Diapositive {n}",
+  "ariane": "Fil d’Ariane",
+  "pagination": "Pagination",
+  "page": "Page"
 }
