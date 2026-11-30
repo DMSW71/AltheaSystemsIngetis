@@ -1,3 +1,5 @@
+import { t } from './langue.js';
+
 // Inscription (intersession) : vérifier que les deux mots de passe sont identiques, sans rien envoyer.
 export function initialiserCompte() {
   const mdp = document.querySelector('#nouveau-mdp');
@@ -10,10 +12,10 @@ export function initialiserCompte() {
     event.preventDefault(); // pas encore de serveur : rien ne part
 
     if (mdp.value !== confirmation.value) {
-      message.textContent = 'Les deux mots de passe ne sont pas identiques.';
+      message.textContent = t('erreur-confirmation');
       confirmation.focus();
       return;
     }
-    message.textContent = 'Les mots de passe sont identiques. L’inscription sera envoyée quand le serveur existera.';
+    message.textContent = t('inscription-ok');
   });
 }

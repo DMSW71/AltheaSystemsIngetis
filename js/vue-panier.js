@@ -1,6 +1,7 @@
 import { panier, changerQuantite, supprimer, calculerTotal } from './panier.js';
 import { trouverProduit } from './produits.js';
 import { formaterPrix } from './outils.js';
+import { t } from './langue.js';
 import { mettreAJourIcone } from './icone-panier.js';
 
 export function afficherPanier() {
@@ -21,7 +22,7 @@ export function afficherPanier() {
     nom.textContent = produit.nom;
 
     const prix = document.createElement('p');
-    prix.textContent = 'Prix unitaire : ' + formaterPrix(produit.prix);
+    prix.textContent = t('prix-unitaire', { prix: formaterPrix(produit.prix) });
 
     const label = document.createElement('label');
     const champ = document.createElement('input');
@@ -31,17 +32,17 @@ export function afficherPanier() {
     champ.max = '99';
     champ.value = String(quantite);
     label.htmlFor = champ.id;
-    label.textContent = 'Quantité';
+    label.textContent = t('quantite').trim();
 
     const sousTotal = document.createElement('p');
-    sousTotal.textContent = 'Sous-total : ' + formaterPrix(produit.prix * quantite);
+    sousTotal.textContent = t('sous-total', { prix: formaterPrix(produit.prix * quantite) });
 
     const bouton = document.createElement('button');
     bouton.type = 'button';
     bouton.className = 'btn';
     bouton.dataset.supprimer = id;
-    bouton.setAttribute('aria-label', 'Supprimer ' + produit.nom);
-    bouton.textContent = 'Supprimer';
+    bouton.setAttribute('aria-label', t('supprimer-nom', { nom: produit.nom }));
+    bouton.textContent = t('supprimer');
 
     ligne.append(nom, prix, label, champ, sousTotal, bouton);
     liste.append(ligne);
@@ -70,7 +71,7 @@ export function initialiserVuePanier() {
     if (message) {
       message.textContent = accepte
         ? ''
-        : 'Quantité entre 1 et 99. Pour retirer un article, utilisez le bouton Supprimer.';
+        : t('quantite-panier');
     }
     afficherPanier();
     // La ligne a été redessinée : on remet le focus sur son champ pour ne pas le perdre.

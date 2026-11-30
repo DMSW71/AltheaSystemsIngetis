@@ -1,7 +1,8 @@
 import { produits } from './produits.js';
 import { trierCatalogue } from './tri.js';
 import { afficherCatalogue } from './catalogue.js';
-import { pluriel, attendre } from './outils.js';
+import { attendre } from './outils.js';
+import { t, tn } from './langue.js';
 
 export const normaliser = (texte) =>
   String(texte).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -110,9 +111,10 @@ export function afficherResultats(criteres) {
   const debut = performance.now();
   const resultat = chercher(produits, criteres);
 
+  const nombre = tn('produits', resultat.length);
   document.querySelector('#titre-resultats').textContent = criteres.titre
-    ? 'Résultats pour « ' + criteres.titre + ' » : ' + pluriel(resultat.length, 'produit')
-    : 'Résultats : ' + pluriel(resultat.length, 'produit');
+    ? t('resultats-pour', { mot: criteres.titre, nombre })
+    : t('tous-produits', { nombre });
   afficherCatalogue(liste, resultat);
   document.querySelector('#aucun-resultat').hidden = resultat.length > 0;
 

@@ -1,8 +1,8 @@
-// Tous les prix du site sont TTC : une seule règle, une seule fonction d'affichage.
-export const formaterPrix = (prix) => `${prix.toFixed(2).replace('.', ',')} €`;
+import { locale } from './langue.js';
 
-// « 1 produit », « 2 produits » : le mot prend un s seulement au-delà de 1.
-export const pluriel = (nombre, mot) => `${nombre} ${mot}${nombre > 1 ? 's' : ''}`;
+// Tous les prix du site sont TTC, écrits selon la langue : « 89,90 € », « €89.90 », « ٨٩٫٩٠ € ».
+export const formaterPrix = (prix, langue = locale()) =>
+  new Intl.NumberFormat(langue, { style: 'currency', currency: 'EUR' }).format(prix);
 
 // Attend une pause de `delai` ms avant d'appeler la fonction : pas un calcul à chaque lettre tapée.
 export const attendre = (fonction, delai) => {

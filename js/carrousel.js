@@ -11,8 +11,10 @@ export function initialiserCarrousel() {
   const defiler = (sens) => {
     const reduire = window.matchMedia
       && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // En arabe (rtl), le défilement horizontal s'inverse : sinon « Suivant » ne bougerait pas.
+    const rtl = getComputedStyle(zone).direction === 'rtl';
     zone.scrollBy({
-      left: sens * zone.clientWidth,
+      left: sens * (rtl ? -1 : 1) * zone.clientWidth,
       behavior: reduire ? 'auto' : 'smooth'
     });
   };

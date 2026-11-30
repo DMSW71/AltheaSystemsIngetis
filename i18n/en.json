@@ -65,5 +65,18 @@
   "regle-ok": "(done)",
   "regle-manque": "(missing)",
   "erreur-mdp": "The password still needs: {manque}.",
-  "mdp-oublie": "Forgot your password?"
+  "mdp-oublie": "Forgot your password?",
+  "nav-catalogue": "Catalogue",
+  "nav-soins": "Care",
+  "nav-mobilier": "Furniture",
+  "nav-consommables": "Consumables",
+  "choisir-langue": "Choose a language",
+  "introuvable": "Product not found",
+  "introuvable-texte": "This product does not exist or is no longer available.",
+  "voir-catalogue": "View the catalogue",
+  "prix-unitaire": "Unit price: {prix}",
+  "sous-total": "Subtotal: {prix}",
+  "quantite-panier": "Quantity between 1 and 99. To remove an item, use the Remove button.",
+  "panier-vide": "Your cart is empty.",
+  "total": "Total (incl. VAT):"
 }

@@ -69,5 +69,18 @@
   "regle-ok": "(تم)",
   "regle-manque": "(ناقص)",
   "erreur-mdp": "يجب أن تحتوي كلمة المرور أيضًا على: {manque}.",
-  "mdp-oublie": "نسيت كلمة المرور؟"
+  "mdp-oublie": "نسيت كلمة المرور؟",
+  "nav-catalogue": "الكتالوج",
+  "nav-soins": "العناية",
+  "nav-mobilier": "الأثاث",
+  "nav-consommables": "المستهلكات",
+  "choisir-langue": "اختر اللغة",
+  "introuvable": "المنتج غير موجود",
+  "introuvable-texte": "هذا المنتج غير موجود أو لم يعد متوفرًا.",
+  "voir-catalogue": "عرض الكتالوج",
+  "prix-unitaire": "سعر الوحدة: {prix}",
+  "sous-total": "المجموع الفرعي: {prix}",
+  "quantite-panier": "الكمية بين 1 و99. لإزالة منتج، استخدم زر الحذف.",
+  "panier-vide": "سلتك فارغة.",
+  "total": "المجموع شامل الضريبة:"
 }
