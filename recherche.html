@@ -103,7 +103,7 @@
       <div class="recherche-avancee">
         <form class="facettes" action="recherche.html" method="get">
           <p>
-            <label for="titre">Nom du produit</label>
+            <label for="titre">Titre du produit</label>
             <input id="titre" name="titre" type="search">
           </p>
           <p>
@@ -133,11 +133,17 @@
           <p>
             <label for="tri">Trier par</label>
             <select id="tri" name="tri">
-              <option value="recommande">Recommandé</option>
-              <option value="prix-croissant">Prix croissant</option>
-              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="pertinence">Pertinence</option>
+              <option value="prix">Prix</option>
               <option value="nouveaute">Nouveauté</option>
               <option value="disponibilite">Disponibilité</option>
+            </select>
+          </p>
+          <p>
+            <label for="ordre">Ordre</label>
+            <select id="ordre" name="ordre">
+              <option value="asc">Croissant</option>
+              <option value="desc">Décroissant</option>
             </select>
           </p>
           <button class="btn" type="submit">Rechercher</button>
