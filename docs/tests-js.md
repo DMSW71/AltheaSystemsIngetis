@@ -2,9 +2,9 @@
 
 ## Tests automatiques
 
-Ouvrir `categorie.html?tests` avec Live Server, console ouverte. Les tests travaillent sur des **tableaux d’essai** : ils ne lisent pas le vrai catalogue (ils ne casseront pas quand on ajoute un produit) et ne touchent ni au panier ni au `localStorage`.
+Lancer `npm run dev`, puis ouvrir `categorie.html?tests`, console ouverte (les tests ne tournent qu’en développement). Les tests travaillent sur des **tableaux d’essai** : ils ne lisent pas le vrai catalogue (ils ne casseront pas quand on ajoute un produit) et ne touchent ni au panier ni au `localStorage`.
 
-Résultat observé le 30/11/2026 : **Tests : 17 / 17 réussis**, aucune ligne rouge.
+Résultat observé le 30/11/2026 : **Tests : 42 / 42 réussis**, aucune ligne rouge (17 tests au jour 3, 25 ajoutés au jour 4, voir plus bas).
 
 | Test | Ce qui est vérifié | OK |
 |---|---|---|
@@ -26,6 +26,16 @@ Résultat observé le 30/11/2026 : **Tests : 17 / 17 réussis**, aucune ligne ro
 | nom de produit piégé | « Gants nitrile <img …> » reste du texte dans la carte | ✔ |
 
 **Les tests surveillent vraiment.** Essai fait : `rang` modifié pour renvoyer 0 pour un épuisé → 3 tests en rouge, « Tests : 14 / 17 réussis ». Puis réparé.
+
+## Tests ajoutés au jour 4
+
+| Partie | Tests |
+|---|---|
+| Données (`produits.js`) | produit valide accepté, id et prix « abc » refusés ; produits invalides écartés ; valeurs par défaut |
+| Recherche (`recherche.js`) | catégorie inventée, prix « abc », ordre et tri inventés ignorés ; 50 € max + disponibles ; `distance('stetoscope', 'stethoscope') = 1` ; un test par rang (1 exact, 2, 3, 4, 0) ; ordre complet ; tris prix et nouveauté décroissants, disponibilité |
+| Langues (`langue.js`, `outils.js`) | prix en français et en anglais (la langue est donnée) ; pluriel ; valeur insérée dans une traduction |
+| Formulaires (`validation.js`) | e-mail sans @ ; 7 caractères ; « abcdefg1 » refusé ; « Abcdef1! » accepté ; « N’Diaye » accepté et « 12345 » refusé ; confirmation et CGU |
+| Sécurité | le stockage ne contient que `althea-panier` et `althea-langue` |
 
 ## Tests dans le navigateur (observés le 30/11/2026)
 
