@@ -101,56 +101,51 @@
         Créer un compte
       </h1>
       <form class="formulaire" action="inscription.html" method="post">
+        <div class="resume-erreurs" tabindex="-1" hidden></div>
         <p>
           <label for="prenom">
             Prénom (obligatoire)
           </label>
-          <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="50" required>
-          <span class="erreur">
-            Saisissez votre prénom.
-          </span>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="50" aria-describedby="erreur-prenom" required>
+          <span class="erreur" id="erreur-prenom"></span>
         </p>
         <p>
           <label for="nom">
             Nom (obligatoire)
           </label>
-          <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="50" required>
-          <span class="erreur">
-            Saisissez votre nom.
-          </span>
+          <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="50" aria-describedby="erreur-nom" required>
+          <span class="erreur" id="erreur-nom"></span>
         </p>
         <p>
           <label for="courriel">
             Adresse e-mail (obligatoire)
           </label>
-          <input id="courriel" name="courriel" type="email" autocomplete="email" maxlength="254" required>
-          <span class="erreur">
-            Saisissez une adresse e-mail valide.
-          </span>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" maxlength="254" aria-describedby="erreur-courriel" required>
+          <span class="erreur" id="erreur-courriel"></span>
         </p>
-        <p>
+        <div class="champ">
           <label for="nouveau-mdp">
             Mot de passe (obligatoire)
           </label>
-          <input id="nouveau-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="12" aria-describedby="aide-mdp" required>
-          <span class="aide" id="aide-mdp">
-            12 caractères au minimum. Un mot de passe long est plus solide.
-          </span>
-          <span class="erreur">
-            Le mot de passe doit contenir au moins 12 caractères.
-          </span>
-        </p>
+          <input id="nouveau-mdp" name="motdepasse" type="password" autocomplete="new-password" minlength="8" aria-describedby="regles-mdp erreur-nouveau-mdp" required>
+          <ul id="regles-mdp" class="regles liste-reset">
+            <li data-regle="regle-longueur"><span data-i18n="regle-longueur">8 caractères ou plus</span><span class="visuellement-cache etat-regle" data-i18n="regle-manque"> (manquant)</span></li>
+            <li data-regle="regle-majuscule"><span data-i18n="regle-majuscule">une majuscule</span><span class="visuellement-cache etat-regle" data-i18n="regle-manque"> (manquant)</span></li>
+            <li data-regle="regle-minuscule"><span data-i18n="regle-minuscule">une minuscule</span><span class="visuellement-cache etat-regle" data-i18n="regle-manque"> (manquant)</span></li>
+            <li data-regle="regle-chiffre"><span data-i18n="regle-chiffre">un chiffre</span><span class="visuellement-cache etat-regle" data-i18n="regle-manque"> (manquant)</span></li>
+            <li data-regle="regle-special"><span data-i18n="regle-special">un caractère spécial (!, ?, #…)</span><span class="visuellement-cache etat-regle" data-i18n="regle-manque"> (manquant)</span></li>
+          </ul>
+          <span class="erreur" id="erreur-nouveau-mdp"></span>
+        </div>
         <p>
           <label for="confirmation">
             Confirmer le mot de passe (obligatoire)
           </label>
-          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" minlength="12" required>
-          <span class="erreur">
-            Confirmez votre mot de passe.
-          </span>
+          <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" aria-describedby="erreur-confirmation" required>
+          <span class="erreur" id="erreur-confirmation"></span>
         </p>
         <p>
-          <input id="cgu-accepte" name="cgu" type="checkbox" required>
+          <input id="cgu-accepte" name="cgu" type="checkbox" aria-describedby="erreur-cgu-accepte" required>
           <label for="cgu-accepte">
             J’accepte les
             <a href="index.html#cgu" data-i18n="nav-cgu">
@@ -159,6 +154,7 @@
             (obligatoire)
           </label>
         </p>
+        <span class="erreur" id="erreur-cgu-accepte"></span>
         <button class="btn" type="submit">
           Créer mon compte
         </button>

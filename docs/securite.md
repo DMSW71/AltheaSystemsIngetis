@@ -26,3 +26,18 @@ Les noms de produits et les avis sont affichés avec `textContent`. Un nom et un
 | `js/panier.js` | panier relu du `localStorage` | lignes vérifiées (produit connu, quantité entière de 1 à 99), doublons fusionnés ; seul l’id et la quantité sont stockés, jamais le prix |
 
 **Les tests.** Le produit piégé ne fait plus partie du vrai catalogue (les clients le voyaient) : il est dans `js/tests.js`, avec un avis piégé. Les tests vérifient que les deux restent du texte. Observé le 30/11/2026 : `recherche.html?q=<img src=x onerror=alert(1)>` affiche le texte, aucune alerte ; `data/avis.json` contient un avis piégé, il s’affiche en texte sur la fiche.
+
+## Formulaires et stockage (jour 4)
+
+**Le navigateur aide, le serveur protège.** Le navigateur appartient au visiteur : il peut retirer `required` ou `novalidate` dans l’inspecteur, ou désactiver le JavaScript. La validation de `js/validation.js` (nom, e-mail, mot de passe de 8 caractères avec majuscule, minuscule, chiffre et caractère spécial) améliore le confort ; le serveur devra tout revérifier.
+
+**Connexion.** Le bouton est bloqué pendant l’attente (pas de double envoi). En cas d’échec, le message reste vague : « E-mail ou mot de passe incorrect. » ne dit jamais si l’e-mail existe. Le champ du mot de passe est vidé.
+
+**Ce qu’on ne garde jamais dans le navigateur** (`localStorage` se lit avec l’inspecteur) :
+
+- mot de passe, même chiffré ;
+- carte bancaire ou coordonnées de paiement ;
+- donnée personnelle (nom, e-mail, adresse) ;
+- prix : il vient toujours de `data/produits.json`, jamais du stockage.
+
+On garde seulement `althea-panier` (identifiant et quantité de chaque produit) et `althea-langue`. Le test « stockage : seulement le panier et la langue » de `js/tests.js` passe au rouge si une autre clé apparaît.

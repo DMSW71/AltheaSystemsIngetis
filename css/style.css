@@ -512,11 +512,42 @@ section,.fiche-images,.fiche-infos,.fiche-description {
   gap:0 .3em;
   min-height:var(--cible)
 }
-.formulaire input:user-invalid {
+/* Champ faux : bordure d'alerte et message (le JavaScript met aria-invalid et écrit le message) */
+.formulaire [aria-invalid="true"] {
   border:2px solid var(--alerte)
 }
-.formulaire input:user-invalid~.erreur {
+.erreur:not(:empty) {
   display:block
+}
+.champ {
+  display:grid;
+  gap:.25rem
+}
+/* Résumé des erreurs en haut du formulaire : il reçoit le focus */
+.resume-erreurs {
+  padding:var(--espace);
+  color:var(--texte);
+  background:var(--surface);
+  border:2px solid var(--alerte);
+  border-inline-start-width:.5rem;
+  border-radius:var(--rayon)
+}
+.resume-erreurs p {
+  font-weight:bold
+}
+.resume-erreurs ul {
+  margin-block-start:.5rem;
+  padding-inline-start:1.25rem
+}
+/* Les 5 règles du mot de passe : jamais la couleur seule, un symbole aussi (et un texte caché) */
+.regles li::before {
+  content:"✗ ";
+  color:var(--alerte);
+  font-weight:bold
+}
+.regles li.ok::before {
+  content:"✓ ";
+  color:var(--primaire)
 }
 .aide {
   color:var(--texte-discret);
