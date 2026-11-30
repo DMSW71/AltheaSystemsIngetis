@@ -11,8 +11,11 @@ import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserVuePanier, afficherPanier } from './vue-panier.js';
 import { lancerTests } from './tests.js';
 import { initialiserCompte } from './compte.js';
-import { pluriel } from './outils.js';
+import { t, tn, initialiserLangue } from './langue.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
+
+// La langue en premier : le chargement et les erreurs ont besoin des textes.
+await initialiserLangue();
 
 // Le menu et le carrousel n'ont pas besoin des données : ils marchent pendant le chargement.
 initialiserMenu();
@@ -56,7 +59,7 @@ if (listeCategorie) {
     const tries = trierPar(visibles, triCourant);
     afficherCatalogue(listeCategorie, tries);
     if (nombreProduits) {
-      nombreProduits.textContent = pluriel(tries.length, 'produit');
+      nombreProduits.textContent = tn('produits', tries.length);
     }
   };
 
@@ -92,7 +95,7 @@ document.querySelectorAll('#liste-produits, #liste-catalogue, #resultats-produit
       const produit = produits.find((element) => element.id === bouton.dataset.id);
       const message = document.querySelector('#message-catalogue')
         || document.querySelector('#message-recherche');
-      if (message && produit) message.textContent = produit.nom + ' ajouté au panier.';
+      if (message && produit) message.textContent = t('achat-ok', { quantite: 1, nom: produit.nom });
     });
   });
 

@@ -1,3 +1,5 @@
+import { t, tn, locale } from './langue.js';
+
 // Fonction pure : les avis du produit, avec une note entière de 1 à 5 (une note de 50 est écartée).
 export const filtrerAvis = (donnees, idProduit) =>
   (Array.isArray(donnees) ? donnees : []).filter((element) =>
@@ -20,7 +22,7 @@ export function creerAvis(element) {
   etoiles.setAttribute('aria-hidden', 'true');
   etoiles.textContent = '★'.repeat(element.note);
   noteAccessible.className = 'visuellement-cache';
-  noteAccessible.textContent = element.note + ' sur 5';
+  noteAccessible.textContent = t('sur-5', { n: element.note });
   texte.textContent = String(element.texte ?? '');
 
   ligne.append(auteur, ' ', etoiles, noteAccessible, texte);
@@ -44,16 +46,16 @@ export async function chargerAvis() {
     liste.replaceChildren(...avis.map(creerAvis));
 
     if (avis.length === 0) {
-      etat.textContent = 'Aucun avis pour le moment.';
+      etat.textContent = t('avis-aucun');
       return;
     }
 
     const total = avis.reduce((somme, element) => somme + element.note, 0);
-    const moyenne = (total / avis.length).toFixed(1).replace('.', ',');
-    etat.textContent = avis.length + ' avis · note moyenne : ' + moyenne + ' sur 5.';
+    const moyenne = new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(total / avis.length);
+    etat.textContent = t('avis-resume', { nombre: tn('avis', avis.length), moyenne });
   } catch (erreur) {
     console.error(erreur);
     liste.replaceChildren();
-    etat.textContent = 'Les avis ne sont pas disponibles pour le moment.';
+    etat.textContent = t('avis-erreur');
   }
 }

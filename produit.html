@@ -20,7 +20,7 @@
       <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <a class="evitement" href="#contenu">
+    <a class="evitement" href="#contenu" data-i18n="evitement">
       Aller au contenu
     </a>
     <header class="entete">
@@ -28,74 +28,74 @@
         <img src="img/logo.svg" alt="Althéa Systems, accueil" width="180" height="48">
       </a>
       <a class="panier" href="panier.html">
-        Panier
+        <span data-i18n="panier">Panier</span>
         <span class="visuellement-cache">(0 article)</span>
       </a>
-      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal">
+      <button class="menu-bouton" type="button" aria-expanded="true" aria-controls="menu-principal" data-i18n="menu">
         Menu
       </button>
       <form class="recherche" role="search" action="recherche.html" method="get">
-        <label for="q">
+        <label for="q" data-i18n="recherche-label">
           Rechercher un produit
         </label>
         <input id="q" name="q" type="search">
-        <button type="submit">
+        <button type="submit" data-i18n="recherche-bouton">
           Rechercher
         </button>
       </form>
-      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+      <nav class="menu" id="menu-principal" aria-label="Menu principal" data-i18n-label="menu-principal">
         <ul class="liste-reset">
           <li>
-            <a href="index.html">
+            <a href="index.html" data-i18n="nav-accueil">
               Accueil
             </a>
           </li>
           <li>
-            <a href="catalogue.html">
+            <a href="catalogue.html" data-i18n="nav-catalogue">
               Catalogue
             </a>
           </li>
           <li>
-            <a href="categorie.html">
+            <a href="categorie.html" data-i18n="nav-diagnostic">
               Diagnostic
             </a>
           </li>
           <li>
-            <a href="index.html#cgu">
+            <a href="index.html#cgu" data-i18n="nav-cgu">
               CGU
             </a>
           </li>
           <li>
-            <a href="index.html#mentions">
+            <a href="index.html#mentions" data-i18n="nav-mentions">
               Mentions légales
             </a>
           </li>
           <li>
-            <a href="index.html#contact">
+            <a href="index.html#contact" data-i18n="nav-contact">
               Contact
             </a>
           </li>
           <li>
-            <a href="index.html#presentation">
+            <a href="index.html#presentation" data-i18n="nav-apropos">
               À propos d’Althéa Systems
             </a>
           </li>
           <li>
-            <a href="connexion.html">
+            <a href="connexion.html" data-i18n="nav-connexion">
               Se connecter
             </a>
           </li>
           <li>
-            <a href="inscription.html">
+            <a href="inscription.html" data-i18n="nav-inscription">
               S’inscrire
             </a>
           </li>
         </ul>
-        <nav class="langues" aria-label="Choisir une langue">
+        <nav class="langues" aria-label="Choisir une langue" data-i18n-label="choisir-langue">
           <ul class="liste-reset">
-            <li><a href="produit.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
-            <li><a href="produit.html?lang=en" lang="en" hreflang="en">English</a></li>
-            <li><a href="produit.html?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+            <li><a href="?lang=fr" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+            <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+            <li><a href="?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
           </ul>
         </nav>
       </nav>
@@ -104,12 +104,12 @@
       <nav class="ariane" aria-label="Fil d’Ariane">
         <ol class="liste-reset">
           <li>
-            <a href="index.html">
+            <a href="index.html" data-i18n="nav-accueil">
               Accueil
             </a>
           </li>
           <li>
-            <a href="categorie.html" id="categorie-fil">
+            <a href="categorie.html" data-i18n="nav-diagnostic" id="categorie-fil">
               Diagnostic
             </a>
           </li>
@@ -286,12 +286,12 @@
       <nav aria-label="Informations légales">
         <ul class="liste-reset">
           <li>
-            <a href="index.html#cgu">
+            <a href="index.html#cgu" data-i18n="nav-cgu">
               CGU
             </a>
           </li>
           <li>
-            <a href="index.html#mentions">
+            <a href="index.html#mentions" data-i18n="nav-mentions">
               Mentions légales
             </a>
           </li>
@@ -300,7 +300,7 @@
       <nav id="contact" aria-label="Contact">
         <ul class="liste-reset">
           <li>
-            <a href="index.html#contact">
+            <a href="index.html#contact" data-i18n="nav-contact">
               Nous contacter
             </a>
           </li>
@@ -311,7 +311,7 @@
           <li>
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
               LinkedIn
-              <span class="visuellement-cache">
+              <span class="visuellement-cache" data-i18n="nouvel-onglet">
                 (nouvel onglet)
               </span>
             </a>
@@ -319,7 +319,7 @@
           <li>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
               Instagram
-              <span class="visuellement-cache">
+              <span class="visuellement-cache" data-i18n="nouvel-onglet">
                 (nouvel onglet)
               </span>
             </a>

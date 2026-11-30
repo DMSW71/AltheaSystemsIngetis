@@ -1,4 +1,4 @@
-import { MESSAGES } from './messages.js';
+import { t } from './langue.js';
 
 const zone = () => document.querySelector('#contenu');
 
@@ -10,7 +10,7 @@ export function montrerChargement() {
   const etat = document.createElement('p');
   etat.className = 'etat-chargement';
   etat.setAttribute('role', 'status');
-  etat.textContent = MESSAGES.chargement;
+  etat.textContent = t('chargement');
   contenu.setAttribute('aria-busy', 'true');
   contenu.prepend(etat);
 
@@ -31,12 +31,13 @@ export function montrerErreurDonnees(erreur) {
 
   const texte = document.createElement('p');
   // Type inconnu (erreur imprévue) : on retombe sur le message « serveur ».
-  texte.textContent = MESSAGES['donnees-' + erreur.type] ?? MESSAGES['donnees-serveur'];
+  const types = ['absent', 'reseau', 'format', 'serveur'];
+  texte.textContent = t('donnees-' + (types.includes(erreur.type) ? erreur.type : 'serveur'));
 
   const bouton = document.createElement('button');
   bouton.type = 'button';
   bouton.className = 'btn';
-  bouton.textContent = MESSAGES.reessayer;
+  bouton.textContent = t('reessayer');
   bouton.addEventListener('click', () => location.reload());
 
   alerte.append(texte, bouton);

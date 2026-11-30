@@ -65,5 +65,18 @@
   "regle-ok": "(fait)",
   "regle-manque": "(manquant)",
   "erreur-mdp": "Le mot de passe doit encore contenir : {manque}.",
-  "mdp-oublie": "Mot de passe oublié ?"
+  "mdp-oublie": "Mot de passe oublié ?",
+  "nav-catalogue": "Catalogue",
+  "nav-soins": "Soins",
+  "nav-mobilier": "Mobilier",
+  "nav-consommables": "Consommables",
+  "choisir-langue": "Choisir une langue",
+  "introuvable": "Produit introuvable",
+  "introuvable-texte": "Ce produit n’existe pas ou n’est plus disponible.",
+  "voir-catalogue": "Voir le catalogue",
+  "prix-unitaire": "Prix unitaire : {prix}",
+  "sous-total": "Sous-total : {prix}",
+  "quantite-panier": "Quantité entre 1 et 99. Pour retirer un article, utilisez le bouton Supprimer.",
+  "panier-vide": "Votre panier est vide.",
+  "total": "Total TTC :"
 }

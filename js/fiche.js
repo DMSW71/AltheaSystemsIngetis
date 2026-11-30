@@ -2,24 +2,25 @@ import { produits, trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { formaterPrix } from './outils.js';
+import { t } from './langue.js';
 
 // Adresse avec un id inconnu (produit.html?produit=inconnu) : on le dit, au lieu d'afficher un autre produit.
 function afficherIntrouvable(fiche) {
   const titre = document.createElement('h1');
   titre.id = 'nom-produit';
-  titre.textContent = 'Produit introuvable';
+  titre.textContent = t('introuvable');
   const texte = document.createElement('p');
-  texte.textContent = 'Ce produit n’existe pas ou n’est plus disponible.';
+  texte.textContent = t('introuvable-texte');
   const lien = document.createElement('a');
   lien.href = 'catalogue.html';
-  lien.textContent = 'Voir le catalogue';
+  lien.textContent = t('voir-catalogue');
   const ligneLien = document.createElement('p');
   ligneLien.append(lien);
 
   fiche.dataset.id = '';
   fiche.replaceChildren(titre, texte, ligneLien);
-  document.title = 'Produit introuvable - Althéa Systems';
-  document.querySelector('#produit-fil').textContent = 'Produit introuvable';
+  document.title = t('introuvable') + ' - Althéa Systems';
+  document.querySelector('#produit-fil').textContent = t('introuvable');
   document.querySelectorAll('.avis, .similaires').forEach((section) => {
     section.hidden = true;
   });
@@ -42,7 +43,7 @@ export function initialiserFiche() {
   document.querySelector('#nom-produit').textContent = produit.nom;
   document.querySelector('#produit-fil').textContent = produit.nom;
   document.querySelector('#produit-fil').href = 'produit.html?produit=' + produit.id;
-  document.querySelector('#categorie-fil').textContent = produit.categorie;
+  document.querySelector('#categorie-fil').textContent = t('nav-' + produit.categorie);
   document.querySelector('#description-produit').textContent = produit.description;
 
   const prix = document.querySelector('#prix-produit');
@@ -51,16 +52,14 @@ export function initialiserFiche() {
 
   const enStock = produit.stock > 0;
   const etatStock = document.querySelector('#etat-stock');
-  etatStock.textContent = enStock
-    ? 'Disponibilité : en stock.'
-    : 'Disponibilité : en rupture de stock.';
+  etatStock.textContent = t(enStock ? 'dispo-stock' : 'dispo-rupture');
   etatStock.classList.toggle('stock-rupture', !enStock);
 
   const champ = document.querySelector('#quantite');
   const bouton = document.querySelector('.achat button');
   champ.disabled = !enStock;
   bouton.disabled = !enStock;
-  bouton.textContent = enStock ? 'Ajouter au panier' : 'En rupture de stock';
+  bouton.textContent = t(enStock ? 'ajouter-panier' : 'rupture');
 
   document.querySelectorAll('#galerie-produit li').forEach((li, index) => {
     const image = li.querySelector('img');
@@ -90,20 +89,19 @@ export function initialiserFiche() {
 
     const quantite = Number(champ.value);
     if (!Number.isInteger(quantite) || quantite < 1 || quantite > 10) {
-      message.textContent = 'Entre 1 et 10 exemplaires.';
+      message.textContent = t('achat-quantite');
       champ.focus();
       return;
     }
 
     if (!enStock) {
-      message.textContent = 'Ce produit est en rupture de stock.';
+      message.textContent = t('dispo-rupture');
       return;
     }
 
     for (let i = 0; i < quantite; i++) ajouter(produit.id);
     mettreAJourIcone();
-    message.textContent = quantite + ' exemplaire' + (quantite > 1 ? 's' : '')
-      + ' ajouté' + (quantite > 1 ? 's' : '') + ' au panier.';
+    message.textContent = t('achat-ok', { quantite, nom: produit.nom });
   });
 
   mettreAJourIcone();

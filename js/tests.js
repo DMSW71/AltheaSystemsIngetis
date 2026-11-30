@@ -1,7 +1,8 @@
 // Tests lancés seulement avec ?tests. Ils travaillent sur des tableaux d'essai :
 // ni le vrai catalogue, ni le vrai panier, ni le localStorage ne sont touchés.
 import { trierCatalogue, trierPar, lireTri } from './tri.js';
-import { formaterPrix, pluriel } from './outils.js';
+import { formaterPrix } from './outils.js';
+import { t, tn } from './langue.js';
 import { normaliser, lireCriteres, chercher, distance, correspondance } from './recherche.js';
 import { nettoyerLignes, calculerTotal, changerQuantite } from './panier.js';
 import { filtrerAvis, creerAvis } from './avis.js';
@@ -53,9 +54,12 @@ export function lancerTests() {
   const ids = (liste) => liste.map((produit) => produit.id).join(',');
 
   const tests = [
-    ['prix 89,9', formaterPrix(89.9) === '89,90 €'],
-    ['prix 24', formaterPrix(24) === '24,00 €'],
-    ['pluriel : 1 produit, 2 produits', pluriel(1, 'produit') === '1 produit' && pluriel(2, 'produit') === '2 produits'],
+    // La langue est donnée : le test donne le même résultat sur tous les ordinateurs (\s : l'espace insécable d'Intl).
+    ['prix 89,9 en français', formaterPrix(89.9, 'fr-FR').replace(/\s/g, ' ') === '89,90 €'],
+    ['prix 24 en français', formaterPrix(24, 'fr-FR').replace(/\s/g, ' ') === '24,00 €'],
+    ['prix 89,9 en anglais', formaterPrix(89.9, 'en-GB') === '€89.90'],
+    ['pluriel : une forme pour 1, une autre pour 2', tn('produits', 1) !== tn('produits', 2) && tn('produits', 2).includes('2')],
+    ['traduction : valeur insérée, clé inconnue rendue telle quelle', t('supprimer-nom', { nom: 'X' }).includes('X') && t('cle-inconnue') === 'cle-inconnue'],
     ['épuisé non prioritaire après les disponibles', rangDe('epuise') > rangDe('normal')],
     ['prioritaire disponible en tête', recommandes[0] === 'prioritaire'],
     ['prioritaire épuisé quand même après les disponibles', rangDe('epuise-prioritaire') > rangDe('normal')],
