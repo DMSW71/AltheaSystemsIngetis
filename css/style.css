@@ -8,8 +8,8 @@ body,h1,h2,h3,p,ul,ol,dl,dd {
 body {
   background:var(--fond);
   color:var(--texte);
-  font-family:Arial,sans-serif;
-  font-size:1rem;
+  font-family:var(--police);
+  font-size:var(--taille-texte);
   line-height:1.5
 }
 h1,h2,h3 {
@@ -17,13 +17,13 @@ h1,h2,h3 {
   line-height:1.2
 }
 h1 {
-  font-size:clamp(1.6rem,4vw,2.25rem)
+  font-size:var(--taille-h1)
 }
 h2 {
-  font-size:1.4rem
+  font-size:var(--taille-h2)
 }
 h3 {
-  font-size:1.1rem
+  font-size:var(--taille-h3)
 }
 p {
   max-width:68ch
@@ -52,7 +52,7 @@ button {
 main.page {
   padding-block:var(--espace)
 }
-section {
+section,.fiche-images,.fiche-infos,.fiche-description {
   margin-block:var(--espace)
 }
 .liste-reset {
@@ -63,7 +63,7 @@ section {
 .evitement {
   position:absolute;
   top:-5rem;
-  left:1rem;
+  inset-inline-start:1rem;
   z-index:10;
   padding:.5rem;
   background:var(--surface)
@@ -102,7 +102,7 @@ section {
   min-height:var(--cible);
   margin-inline-end:auto;
   padding:.25rem;
-  background:#fff;
+  background:var(--fond-logo);
   border-radius:.4rem
 }
 .logo img {
@@ -118,7 +118,7 @@ section {
 .panier::after {
   position:absolute;
   top:50%;
-  right:0;
+  inset-inline-end:0;
   width:8px;
   height:8px;
   display:none;
@@ -167,7 +167,7 @@ section {
   min-height:var(--cible);
   padding:.4rem .6rem
 }
-.langues {
+.langues ul {
   display:flex;
   flex-wrap:wrap;
   gap:.25rem
@@ -218,7 +218,7 @@ section {
   display:inline-flex;
   align-items:center;
   min-height:var(--cible);
-  color:#fff
+  color:var(--texte-image)
 }
 .pastilles {
   display:flex;
@@ -334,6 +334,10 @@ section {
   color:var(--alerte);
   font-weight:bold
 }
+/* Produit épuisé : image grise, l'information reste écrite en texte */
+.produit:has(.stock-rupture) img {
+  filter:grayscale(1)
+}
 /* Bandeau et fiche */
 .bandeau {
   display:grid;
@@ -351,7 +355,7 @@ section {
 .bandeau h1 {
   align-self:end;
   padding:1rem;
-  color:#fff;
+  color:var(--texte-image);
   background:linear-gradient(transparent,rgb(0 0 0/.78))
 }
 .fiche {
@@ -393,7 +397,7 @@ section {
 }
 .prix-fiche {
   margin-block:.75rem;
-  font-size:1.75rem;
+  font-size:var(--taille-prix);
   font-weight:bold
 }
 .achat {
@@ -415,6 +419,10 @@ section {
   border-radius:var(--rayon);
   text-decoration:none
 }
+.btn:hover:not(:disabled) {
+  background:var(--primaire-fonce);
+  border-color:var(--primaire-fonce)
+}
 .btn:disabled {
   color:var(--texte);
   background:var(--fond);
@@ -429,19 +437,21 @@ section {
 .caracteristiques dt {
   font-weight:bold
 }
-.fil-ariane ol {
+.ariane ol {
   display:flex;
   flex-wrap:wrap;
   gap:.25rem
 }
-.fil-ariane li+li::before {
+.ariane li+li::before {
   content:"› "
 }
-.fil-ariane [aria-current=page] {
+.ariane [aria-current=page] {
   font-weight:bold
 }
 /* Tableau défilant */
 .defile-tableau {
+  /* relative : le texte caché (position absolute) du tableau reste dans la zone qui défile */
+  position:relative;
   max-width:100%;
   overflow-x:auto
 }
@@ -495,7 +505,8 @@ section {
   display:block
 }
 .aide {
-  font-size:.9rem
+  color:var(--texte-discret);
+  font-size:var(--taille-petit)
 }
 .erreur {
   display:none;
@@ -505,14 +516,14 @@ section {
   display:grid;
   gap:var(--espace)
 }
-.filtres {
+.facettes {
   display:grid;
   gap:.75rem
 }
-.filtres fieldset {
+.facettes fieldset {
   border:1px solid var(--bordure)
 }
-.filtres input,.filtres select {
+.facettes input,.facettes select {
   min-height:var(--cible)
 }
 .pagination ul {
@@ -591,7 +602,7 @@ section {
     height:32px
   }
   .panier,.menu a {
-    font-size:.75rem
+    font-size:var(--taille-menu)
   }
   .menu a {
     padding:.25rem .15rem
@@ -644,16 +655,13 @@ section {
   .btn {
     transition:background-color .2s ease
   }
-  .btn:hover:not(:disabled) {
-    background:var(--accent)
-  }
 
 }
 
 @media print {
   body { color:#000; background:#fff; font-size:12pt }
   .evitement,.menu-bouton,.menu,.recherche,.panier,.achat,.pastilles,
-  .carrousel-boutons,.top-produits,.fil-ariane,.pied,.langues { display:none!important }
+  .carrousel-boutons,.top-produits,.ariane,.pied,.langues { display:none!important }
   .page { width:100%; margin:0 }
   .fiche { display:block }
   .fiche-images,.fiche-infos,.fiche-description { margin-block:1rem }

@@ -1,27 +1,49 @@
 # Tests du site
 
-Les tests automatiques se lancent avec `categorie.html?tests` dans Live Server. Résultat obtenu : **10 / 10 réussis**.
+## Tests automatiques
 
-| Vérification automatique | Résultat |
-|---|---|
-| Deux formats de prix | OK |
-| Prioritaires en premier et épuisés à la fin (3 tests) | OK |
-| Le tri ne modifie pas la liste de départ | OK |
-| Tri par prix avec épuisés à la fin | OK |
-| Valeur de tri inconnue refusée | OK |
-| Recherche sans accent | OK |
-| Prix maximum de 50 € et produits disponibles : 4 résultats | OK |
+Ouvrir `categorie.html?tests` avec Live Server, console ouverte. Les tests travaillent sur des **tableaux d’essai** : ils ne lisent pas le vrai catalogue (ils ne casseront pas quand on ajoute un produit) et ne touchent ni au panier ni au `localStorage`.
 
-À vérifier dans le navigateur :
+Résultat observé le 30/11/2026 : **Tests : 17 / 17 réussis**, aucune ligne rouge.
 
-- ajouter un produit, modifier sa quantité, le supprimer et recharger la page ;
-- ouvrir deux onglets et vérifier que le panier se met à jour ;
-- chercher « oxy » et « stethoscope » ;
-- vérifier le bouton d’achat désactivé pour le tensiomètre en rupture ;
-- tester le menu et le carrousel au clavier, à 360 px ;
-- vérifier le panier et les avis en mode sombre ;
-- confirmer que le texte piégé dans les avis et les produits reste du texte.
+| Test | Ce qui est vérifié | OK |
+|---|---|---|
+| prix 89,9 / prix 24 | `formaterPrix` donne « 89,90 € » et « 24,00 € » | ✔ |
+| pluriel | « 1 produit », « 2 produits » | ✔ |
+| épuisé non prioritaire | il passe après les produits disponibles | ✔ |
+| prioritaire en tête | le prioritaire disponible est le premier | ✔ |
+| prioritaire épuisé | il passe quand même après les disponibles | ✔ |
+| tableau original | le tri ne modifie pas la liste de départ | ✔ |
+| tri par prix | moins cher d’abord, épuisés à la fin | ✔ |
+| tri inconnu | `?tri=<script>` donne le tri recommandé | ✔ |
+| recherche sans accent | `normaliser(' StéThoscope ')` = « stethoscope » | ✔ |
+| prix maximum 50 et disponibles | sur le tableau d’essai, un seul produit gardé | ✔ |
+| panier : doublons | deux lignes du même produit fusionnées, lignes invalides ignorées | ✔ |
+| panier : total | 2 × 10 € + 2 × 2,50 € = 25 € (catalogue d’essai) | ✔ |
+| panier : quantité vide ou 0 | refusée, la ligne n’est pas supprimée | ✔ |
+| avis : filtre | seuls les avis du produit, note entière de 1 à 5 (la note de 50 est écartée) | ✔ |
+| avis piégé | auteur `<img …>` et texte `<script>` restent du texte | ✔ |
+| nom de produit piégé | « Gants nitrile <img …> » reste du texte dans la carte | ✔ |
 
-Le texte de test `<script>alert(1)</script>` et le nom contenant `<img src=x onerror=alert(1)>` doivent rester affichés comme du texte. Le code des avis utilise `textContent`. Le test avec les avis est couvert par le test automatique ; aucun script ne doit déclencher d’alerte.
+**Les tests surveillent vraiment.** Essai fait : `rang` modifié pour renvoyer 0 pour un épuisé → 3 tests en rouge, « Tests : 14 / 17 réussis ». Puis réparé.
 
-Pour le panier, le code de calcul additionne le prix multiplié par la quantité de chaque ligne. Quand un article déjà présent est ajouté une deuxième fois, sa quantité augmente au lieu de créer un doublon. Le test navigateur avec un point d’arrêt reste à faire.
+## Tests dans le navigateur (observés le 30/11/2026)
+
+| Test | Attendu | Observé |
+|---|---|---|
+| Panier avec un doublon dans le `localStorage` | une seule ligne | oxymètre ×1 + ×2 → une ligne, quantité 3 |
+| Total à la main | 3 × 34,50 + 4 990 = 5 093,50 € | 5093,50 € |
+| Quantité vidée | la ligne reste, un message s’affiche, le focus reste sur le champ | ✔ |
+| Quantité 0 | la ligne reste | ✔ |
+| Quantité 4 | total 5 128,00 € | 5128,00 € |
+| Bouton Supprimer | la ligne part, le focus va sur le titre « Mon panier » | ✔ |
+| `panier.html?tests` | le panier n’est pas rempli | 0 ligne, `localStorage` vide |
+| `produit.html?produit=inconnu` | « Produit introuvable » | ✔, avis et similaires cachés |
+| Recherche « oxy » | « 1 produit » | « Résultats pour « oxy » : 1 produit » |
+| Recherche piégée dans l’adresse | texte, pas d’alerte | ✔ |
+| Inscription, mots de passe différents | message, rien n’est envoyé | ✔ |
+| Console des 8 pages | aucune erreur JS ni CSP | ✔ |
+
+## Point d’arrêt
+
+À faire par l’équipe (TP 3, étape 27) : poser un point d’arrêt dans `ajouter` (`js/panier.js`), ajouter deux fois le même produit, puis noter ici ce qu’on voit.

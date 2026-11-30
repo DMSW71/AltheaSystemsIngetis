@@ -1,19 +1,31 @@
-/* Contrastes minimums : texte 11,74:1, liens 9,04:1, boutons 10,75:1, accent 5,89:1. */
+/* Contrastes mode clair (WebAIM) : texte 11,74:1, liens 9,04:1, boutons 10,75:1, accent 5,89:1,
+   texte discret 6,24:1 sur le fond et 6,73:1 sur la surface, bouton survolé 14,61:1, texte sur image 12,26:1. */
 :root {
   color-scheme: light dark;
   --fond: #f4f7f5;
   --surface: #ffffff;
   --texte: #263633;
+  --texte-discret: #4f5f5b;
   --primaire: #123b3a;
+  --primaire-fonce: #0b2726;
   --accent: #9b462c;
   --alerte: #a43c32;
   --bordure: #dce5e0;
+  --texte-image: #ffffff;
+  --fond-logo: #ffffff;
+  --police: Arial, sans-serif;
+  --taille-petit: 0.9rem;
+  --taille-texte: 1rem;
+  --taille-h3: 1.1rem;
+  --taille-h2: 1.4rem;
+  --taille-h1: clamp(1.6rem, 4vw, 2.25rem);
+  --taille-prix: 1.75rem;
+  --taille-menu: 0.75rem;
   --espace: 1rem;
   --petit-espace: 0.5rem;
   --rayon: 0.75rem;
   --largeur-page: 70rem;
   --cible: 44px;
-  --texte-image: #ffffff;
 }
 
 @media (min-width: 48rem) {
@@ -24,12 +36,17 @@
   :root { --espace: 1.5rem; }
 }
 
+/* Contrastes mode sombre (WebAIM) : texte 15,6:1 sur le fond et 13,11:1 sur la surface,
+   primaire 10,75:1, alerte 8,04:1 et 6,76:1, accent 8,4:1, texte discret 9,7:1 et 8,16:1,
+   bouton survolé 13,01:1. Le logo garde un fond blanc : son texte est foncé. */
 @media (prefers-color-scheme: dark) {
   :root {
     --fond: #171b1a;
     --surface: #242a28;
     --texte: #f1f3f2;
+    --texte-discret: #b9c4c0;
     --primaire: #a6d5ca;
+    --primaire-fonce: #c4e6de;
     --accent: #f0a27a;
     --alerte: #ff9288;
     --bordure: #4b5652;

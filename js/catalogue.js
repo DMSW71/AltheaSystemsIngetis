@@ -1,6 +1,6 @@
 import { formaterPrix } from './outils.js';
 
-export function creerCarte({ id, nom, prix, prixAffiche, stock, images }) {
+export function creerCarte({ id, nom, prix, stock, images }) {
   const ligne = document.createElement('li');
   const article = document.createElement('article');
   article.className = 'produit';
@@ -20,7 +20,7 @@ export function creerCarte({ id, nom, prix, prixAffiche, stock, images }) {
 
   const prixElement = document.createElement('p');
   prixElement.className = 'prix';
-  prixElement.textContent = prixAffiche || formaterPrix(prix);
+  prixElement.textContent = formaterPrix(prix);
 
   const stockElement = document.createElement('p');
   stockElement.className = stock === 0 ? 'stock stock-rupture' : 'stock';

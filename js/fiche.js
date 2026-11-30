@@ -1,14 +1,40 @@
 import { trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
+import { formaterPrix } from './outils.js';
+
+// Adresse avec un id inconnu (produit.html?produit=inconnu) : on le dit, au lieu d'afficher un autre produit.
+function afficherIntrouvable(fiche) {
+  const titre = document.createElement('h1');
+  titre.id = 'nom-produit';
+  titre.textContent = 'Produit introuvable';
+  const texte = document.createElement('p');
+  texte.textContent = 'Ce produit n’existe pas ou n’est plus disponible.';
+  const lien = document.createElement('a');
+  lien.href = 'catalogue.html';
+  lien.textContent = 'Voir le catalogue';
+  const ligneLien = document.createElement('p');
+  ligneLien.append(lien);
+
+  fiche.dataset.id = '';
+  fiche.replaceChildren(titre, texte, ligneLien);
+  document.title = 'Produit introuvable - Althéa Systems';
+  document.querySelector('#produit-fil').textContent = 'Produit introuvable';
+  document.querySelectorAll('.avis, .similaires').forEach((section) => {
+    section.hidden = true;
+  });
+}
 
 export function initialiserFiche() {
   const fiche = document.querySelector('.fiche');
   if (!fiche) return;
 
   const idUrl = new URLSearchParams(location.search).get('produit');
-  const produit = trouverProduit(idUrl || fiche.dataset.id) || trouverProduit('tensiometre');
-  if (!produit) return;
+  const produit = trouverProduit(idUrl || fiche.dataset.id);
+  if (!produit) {
+    afficherIntrouvable(fiche);
+    return;
+  }
 
   fiche.dataset.id = produit.id;
   document.title = produit.nom + ' - Althéa Systems';
@@ -19,7 +45,7 @@ export function initialiserFiche() {
   document.querySelector('#description-produit').textContent = produit.description;
 
   const prix = document.querySelector('#prix-produit');
-  prix.textContent = produit.prixAffiche;
+  prix.textContent = formaterPrix(produit.prix);
   prix.value = String(produit.prix);
 
   const enStock = produit.stock > 0;
@@ -45,8 +71,6 @@ export function initialiserFiche() {
 
     li.hidden = false;
     image.src = 'img/' + nomImage + '.svg';
-    image.srcset = 'img/' + nomImage + '.svg 400w, img/' + nomImage + '.svg 800w';
-    image.sizes = '(min-width: 64rem) 50vw, 100vw';
     image.alt = produit.nom + ', vue ' + (index + 1);
   });
 

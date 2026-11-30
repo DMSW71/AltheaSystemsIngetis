@@ -1,27 +1,64 @@
-import { produits } from './produits.js';
-import { trierCatalogue, trierPar } from './tri.js';
-import { formaterPrix } from './outils.js';
+// Tests lancés seulement avec ?tests. Ils travaillent sur des tableaux d'essai :
+// ni le vrai catalogue, ni le vrai panier, ni le localStorage ne sont touchés.
+import { trierCatalogue, trierPar, lireTri } from './tri.js';
+import { formaterPrix, pluriel } from './outils.js';
 import { normaliser, filtrerProduits } from './recherche.js';
+import { nettoyerLignes, calculerTotal, changerQuantite } from './panier.js';
+import { filtrerAvis, creerAvis } from './avis.js';
+import { creerCarte } from './catalogue.js';
+
+const NOM_PIEGE = 'Gants nitrile <img src="x" onerror="alert(1)">';
 
 export function lancerTests() {
+  // Un épuisé prioritaire ET un épuisé non prioritaire : les deux cas du tri sont couverts.
   const echantillon = [
-    { id: 'epuise-prioritaire', prix: 2, stock: 0, prioritaire: true },
-    { id: 'normal', prix: 3, stock: 4, prioritaire: false },
-    { id: 'prioritaire', prix: 4, stock: 2, prioritaire: true }
+    { id: 'epuise-prioritaire', nom: 'A', prix: 2, stock: 0, prioritaire: true },
+    { id: 'epuise', nom: 'B', prix: 1, stock: 0, prioritaire: false },
+    { id: 'normal', nom: 'Stéthoscope', prix: 30, stock: 4, prioritaire: false },
+    { id: 'prioritaire', nom: 'Oxymètre', prix: 60, stock: 2, prioritaire: true }
   ];
   const copieAvant = echantillon.map((produit) => produit.id).join(',');
-  const recommandes = trierCatalogue(echantillon);
+  const recommandes = trierCatalogue(echantillon).map((produit) => produit.id);
+  const rangDe = (id) => recommandes.indexOf(id);
+  const parPrix = trierPar(echantillon, 'prix-croissant');
+
+  // Catalogue d'essai pour le panier : les prix ne dépendent pas des vraies données.
+  const catalogueEssai = { a: { prix: 10 }, b: { prix: 2.5 } };
+  const trouverEssai = (id) => catalogueEssai[id];
+  const lignesNettoyees = nettoyerLignes([
+    { id: 'a', quantite: 1 },
+    { id: 'a', quantite: 2 },
+    { id: 'inconnu', quantite: 1 },
+    { id: 'b', quantite: 'abc' },
+    { id: 'b', quantite: 120 }
+  ], trouverEssai);
+
+  const avisEssai = [
+    { produit: 'p1', auteur: 'Camille', note: 5, texte: 'Bien' },
+    { produit: 'p1', auteur: 'Trop haut', note: 50, texte: 'Ignoré' },
+    { produit: 'p2', auteur: 'Autre produit', note: 4, texte: 'Ignoré' }
+  ];
+  const avisPiege = creerAvis({ auteur: '<img src=x onerror=alert(1)>', note: 3, texte: '<script>alert(1)</script>' });
+  const cartePiege = creerCarte({ id: 'piege', nom: NOM_PIEGE, prix: 14.9, stock: 0, images: ['gants-nitrile'] });
+
   const tests = [
     ['prix 89,9', formaterPrix(89.9) === '89,90 €'],
     ['prix 24', formaterPrix(24) === '24,00 €'],
-    ['épuisé à la fin', recommandes[recommandes.length - 1].id === 'epuise-prioritaire'],
-    ['prioritaire en tête', recommandes[0].id === 'prioritaire'],
-    ['prioritaire épuisé à la fin', recommandes[recommandes.length - 1].id === 'epuise-prioritaire'],
+    ['pluriel : 1 produit, 2 produits', pluriel(1, 'produit') === '1 produit' && pluriel(2, 'produit') === '2 produits'],
+    ['épuisé non prioritaire après les disponibles', rangDe('epuise') > rangDe('normal')],
+    ['prioritaire disponible en tête', recommandes[0] === 'prioritaire'],
+    ['prioritaire épuisé quand même après les disponibles', rangDe('epuise-prioritaire') > rangDe('normal')],
     ['le tableau original ne change pas', echantillon.map((produit) => produit.id).join(',') === copieAvant],
-    ['prix trié avec épuisés à la fin', trierPar(echantillon, 'prix-croissant')[echantillon.length - 1].stock === 0],
-    ['tri inconnu devient recommandé', trierPar(echantillon, 'inconnu').map((produit) => produit.id).join(',') === recommandes.map((produit) => produit.id).join(',')],
+    ['tri par prix : épuisés à la fin, puis du moins cher au plus cher', parPrix[0].id === 'normal' && parPrix[2].stock === 0 && parPrix[3].stock === 0],
+    ['tri inconnu devient recommandé', lireTri('<script>') === 'recommande'],
     ['recherche sans accent', normaliser(' StéThoscope ') === 'stethoscope'],
-    ['prix maximum 50 et disponibles', filtrerProduits(produits, { prixMax: 50, dispo: true }).length === 4]
+    ['prix maximum 50 et disponibles (tableau d’essai)', filtrerProduits(echantillon, { prixMax: 50, dispo: true }).map((p) => p.id).join(',') === 'normal'],
+    ['panier : doublons fusionnés, lignes invalides ignorées', lignesNettoyees.length === 1 && lignesNettoyees[0].quantite === 3],
+    ['panier : total sur un catalogue d’essai', calculerTotal([{ id: 'a', quantite: 2 }, { id: 'b', quantite: 2 }], trouverEssai) === 25],
+    ['panier : une quantité vide ou 0 est refusée, pas supprimée', changerQuantite('a', Number('')) === false && changerQuantite('a', 0) === false],
+    ['avis : seuls ceux du produit, note de 1 à 5', filtrerAvis(avisEssai, 'p1').length === 1],
+    ['avis piégé affiché en texte', avisPiege.querySelector('img, script') === null && avisPiege.textContent.includes('<script>')],
+    ['nom de produit piégé affiché en texte', cartePiege.querySelector('h3 img') === null && cartePiege.querySelector('h3').textContent === NOM_PIEGE]
   ];
 
   let reussis = 0;

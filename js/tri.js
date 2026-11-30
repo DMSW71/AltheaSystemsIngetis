@@ -17,10 +17,9 @@ export const TRIS = {
     [...liste].sort((a, b) => garderEpuisesALaFin(a, b) || b.prix - a.prix)
 };
 
+// Liste blanche : un tri inconnu (venu de l'adresse) devient le tri recommandé.
 export const lireTri = (valeur) =>
-  ['recommande', 'prix-croissant', 'prix-decroissant'].includes(valeur)
-    ? valeur
-    : 'recommande';
+  Object.hasOwn(TRIS, valeur) ? valeur : 'recommande';
 
 export const trierPar = (liste, choix) =>
   TRIS[lireTri(choix)](liste);

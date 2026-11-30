@@ -1,11 +1,46 @@
 # Responsive
 
-| Écran | Affichage |
+## Débordement horizontal, mesuré le 30/11/2026
+
+Mesure : chaque page est chargée à la largeur donnée, puis on compare la largeur du contenu (`scrollWidth`) à celle de l’écran (`clientWidth`). 0 px = pas de barre de défilement horizontale.
+
+| Page | 320 px | 360 px | 768 px | 1 280 px |
+|---|---|---|---|---|
+| Accueil | 0 px | 0 px | 0 px | 0 px |
+| Catalogue | 0 px | 0 px | 0 px | 0 px |
+| Catégorie | 0 px | 0 px | 0 px | 0 px |
+| Produit | 0 px | 0 px | 0 px | 0 px |
+| Produit introuvable | 0 px | 0 px | 0 px | 0 px |
+| Recherche | 0 px | 0 px | 0 px | 0 px |
+| Panier | 0 px | 0 px | 0 px | 0 px |
+| Connexion | 0 px | 0 px | 0 px | 0 px |
+| Inscription | 0 px | 0 px | 0 px | 0 px |
+
+## Ce qui cassait et comment c’est réparé
+
+| Problème | Cause | Correction | Re-testé |
+|---|---|---|---|
+| Page Produit : débordement à 320 px | le texte caché `.visuellement-cache` du tableau des tailles est en `position: absolute` et sortait de la zone qui défile | `position: relative` sur `.defile-tableau` | oui : 0 px avec, 182 px sans |
+| Propriétés `left` et `right` | elles ne s’inversent pas en arabe (de droite à gauche) | `inset-inline-start` et `inset-inline-end` | oui |
+| `srcset` de la galerie | il donnait le même fichier en 400w et 800w : inutile. Les images sont des SVG (vectorielles) : une seule taille suffit | `srcset` et `sizes` retirés | oui |
+
+## Carrousel sans JavaScript
+
+| Ce qui marche en CSS seul | Ce que le JavaScript ajoute (jour 3) |
 |---|---|
-| Téléphone (360 px) | Menu replié, cartes sur une colonne |
-| Tablette (768 px) | Grilles adaptées à la largeur |
-| Ordinateur (1 280 px) | Page centrée, fiche en deux colonnes |
+| glisser au doigt et à la souris | les boutons Précédent et Suivant |
+| s’arrêter net sur chaque slide (scroll snap) | la pastille de la slide visible (`IntersectionObserver`) |
+| aller à une slide avec les pastilles (liens `#une-1`) | un défilement doux seulement si « moins d’animations » n’est pas demandé |
 
-Le carrousel a des boutons précédent et suivant. La pastille active suit l’image affichée. La fiche produit comprend aussi une galerie défilante et un tableau des tailles qui peut défiler horizontalement.
+## Validateurs (30/11/2026)
 
-Les captures disponibles sont dans `docs/captures`. Il manque encore une vérification visuelle consignée à 360, 768 et 1 280 px, ainsi que les résultats Lighthouse.
+- HTML (validator.w3.org) : 0 erreur sur les 8 pages. Les messages « Content Security Policy » du validateur viennent de l’envoi du fichier seul, sans adresse de site : dans le navigateur, la console n’affiche aucune erreur CSP.
+- CSS (jigsaw.w3.org) : 0 erreur pour `css/variables.css` et `css/style.css`.
+
+## Captures
+
+Dans `docs/captures/`.
+
+## Tests manuels de l’équipe
+
+À noter ici après les avoir faits : clavier et zoom à 200 %, lecteur d’écran (Narrateur ou VoiceOver), Lighthouse Accessibilité sur chaque page.

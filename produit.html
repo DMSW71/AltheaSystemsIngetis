@@ -5,16 +5,17 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Fiche produit et caractéristiques du matériel médical.">
+    <meta name="theme-color" content="#123b3a">
+    <meta name="description" content="Tensiomètre électronique de bras OMRON M3 Comfort : prix, disponibilité, caractéristiques et tailles de brassard.">
     <meta property="og:title" content="Tensiomètre électronique de bras OMRON M3 Comfort - Althéa Systems">
     <meta property="og:description" content="Tensiomètre électronique de bras OMRON M3 Comfort, prix et caractéristiques.">
-    <meta property="og:image" content="https://novamed.pl/media/catalog/product/c/i/cisnieniomierz_naramienny_omron_m3_comfort_hem-7155-e.jpg">
+    <meta property="og:image" content="https://raw.githubusercontent.com/DMSW71/AltheaSystemsIngetis/main/img/diagnostic.jpg">
     <meta property="og:type" content="product">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
     <title>
-      Produit - Althéa Systems
+      Tensiomètre électronique de bras OMRON M3 Comfort - Althéa Systems
     </title>
       <script type="module" src="js/main.js"></script>
   </head>
@@ -60,6 +61,16 @@
             </a>
           </li>
           <li>
+            <a href="index.html#cgu">
+              CGU
+            </a>
+          </li>
+          <li>
+            <a href="index.html#mentions">
+              Mentions légales
+            </a>
+          </li>
+          <li>
             <a href="index.html#contact">
               Contact
             </a>
@@ -80,15 +91,17 @@
             </a>
           </li>
         </ul>
-        <ul class="langues liste-reset" aria-label="Choisir une langue">
-          <li><a href="produit.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
-          <li><a href="en/produit.html" lang="en" hreflang="en">English</a></li>
-          <li><a href="ar/produit.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
-        </ul>
+        <nav class="langues" aria-label="Choisir une langue">
+          <ul class="liste-reset">
+            <li><a href="produit.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+            <li><a href="produit.html?lang=en" lang="en" hreflang="en">English</a></li>
+            <li><a href="produit.html?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+        </nav>
       </nav>
     </header>
     <main id="contenu" class="page">
-      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <nav class="ariane" aria-label="Fil d’Ariane">
         <ol class="liste-reset">
           <li>
             <a href="index.html">
@@ -108,7 +121,7 @@
         </ol>
       </nav>
       <article class="fiche" data-id="tensiometre">
-        <section class="fiche-images">
+        <div class="fiche-images">
           <h1 id="nom-produit">
             Tensiomètre électronique de bras OMRON M3 Comfort
           </h1>
@@ -117,21 +130,22 @@
           </h2>
           <ul id="galerie-produit" class="defile galerie liste-reset" tabindex="0" aria-label="Photos du produit, à faire défiler">
             <li>
-              <img src="img/tensiometre.svg" srcset="img/tensiometre.svg 400w, img/tensiometre.svg 800w" sizes="(min-width: 64rem) 50vw, 100vw" alt="Tensiomètre avec brassard" width="600" height="450">
+              <img src="img/tensiometre.svg" alt="Tensiomètre avec brassard" width="600" height="450">
             </li>
             <li>
-              <img src="img/tensiometre-ecran.svg" srcset="img/tensiometre-ecran.svg 400w, img/tensiometre-ecran.svg 800w" sizes="(min-width: 64rem) 50vw, 100vw" alt="Écran du tensiomètre" width="600" height="450" loading="lazy">
+              <img src="img/tensiometre-ecran.svg" alt="Écran du tensiomètre" width="600" height="450" loading="lazy">
             </li>
             <li>
-              <img src="img/tensiometre-brassard.svg" srcset="img/tensiometre-brassard.svg 400w, img/tensiometre-brassard.svg 800w" sizes="(min-width: 64rem) 50vw, 100vw" alt="Brassard du tensiomètre" width="600" height="450" loading="lazy">
+              <img src="img/tensiometre-brassard.svg" alt="Brassard du tensiomètre" width="600" height="450" loading="lazy">
             </li>
           </ul>
-        </section>
-        <section class="fiche-infos">
+        </div>
+        <div class="fiche-infos">
           <p class="prix-fiche">
             <data id="prix-produit" value="59.90">
-              59,90 € TTC
+              59,90 €
             </data>
+            TTC
           </p>
           <p class="stock stock-rupture" id="etat-stock">
             Disponibilité : en rupture de stock.
@@ -142,12 +156,12 @@
             </label>
             <input id="quantite" name="quantite" type="number" min="1" max="10" value="1" disabled>
             <button class="btn" type="submit" disabled>
-              Indisponible
+              En rupture de stock
             </button>
             <p class="message-achat" aria-live="polite"></p>
           </form>
-        </section>
-        <section class="fiche-description">
+        </div>
+        <div class="fiche-description">
           <p id="description-produit">
             Le tensiomètre OMRON M3 Comfort mesure la tension artérielle avec un brassard.
           </p>
@@ -189,9 +203,9 @@
             <p>
               Mesurez le tour du bras à l’endroit indiqué dans la notice de l’appareil.
             </p>
-            <div class="defile-tableau" tabindex="0" aria-label="Tableau des tailles, faites-le défiler au clavier">
+            <div class="defile-tableau" role="region" tabindex="0" aria-labelledby="titre-tailles">
               <table class="formats">
-                <caption>
+                <caption id="titre-tailles">
                   Tailles de brassard
                 </caption>
                 <thead>
@@ -265,7 +279,7 @@
               </table>
             </div>
           </section>
-        </section>
+        </div>
       </article>
       <section class="avis" aria-labelledby="titre-avis">
         <h2 id="titre-avis">
@@ -279,12 +293,12 @@
       <section class="top-produits similaires" aria-labelledby="titre-similaires">
         <h2 id="titre-similaires">Produits similaires</h2>
         <ul class="produits liste-reset">
-          <li><article class="produit"><a href="produit.html?produit=analyseur"><img src="img/analyseur.svg" alt="" width="400" height="300"><h3>Analyseur hématologie 3-part</h3></a><p class="prix">4 990 € HT</p><p>En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=microscope"><img src="img/microscope.svg" alt="" width="400" height="300"><h3>Microscope optique binoculaire</h3></a><p class="prix">1 290 € HT</p><p>En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=chariot"><img src="img/chariot.svg" alt="" width="400" height="300"><h3>Chariot de soins 3 niveaux</h3></a><p class="prix">590 € HT</p><p>En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=batterie-ecg"><img src="img/batterie-ecg.svg" alt="" width="400" height="300"><h3>Batterie ECG portable</h3></a><p class="prix">89,90 € HT</p><p>En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=batterie-moniteur"><img src="img/batterie-moniteur.svg" alt="" width="400" height="300"><h3>Batterie moniteur compatible</h3></a><p class="prix">79,90 €</p><p>En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=cable-ecg"><img src="img/cable-ecg.svg" alt="" width="400" height="300"><h3>Câble ECG 10 fils universel</h3></a><p class="prix">49 € HT</p><p class="stock stock-rupture">En rupture de stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=analyseur"><img src="img/analyseur.svg" alt="" width="400" height="300"><h3>Analyseur hématologie 3-part</h3></a><p class="prix">4990,00 €</p><p class="stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=microscope"><img src="img/microscope.svg" alt="" width="400" height="300"><h3>Microscope optique binoculaire</h3></a><p class="prix">1290,00 €</p><p class="stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=chariot"><img src="img/chariot.svg" alt="" width="400" height="300"><h3>Chariot de soins 3 niveaux</h3></a><p class="prix">590,00 €</p><p class="stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=batterie-ecg"><img src="img/batterie-ecg.svg" alt="" width="400" height="300"><h3>Batterie ECG portable</h3></a><p class="prix">89,90 €</p><p class="stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=batterie-moniteur"><img src="img/batterie-moniteur.svg" alt="" width="400" height="300"><h3>Batterie moniteur compatible</h3></a><p class="prix">79,90 €</p><p class="stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=cable-ecg"><img src="img/cable-ecg.svg" alt="" width="400" height="300"><h3>Câble ECG 10 fils universel</h3></a><p class="prix">49,00 €</p><p class="stock stock-rupture">En rupture de stock</p></article></li>
         </ul>
       </section>
 
@@ -315,6 +329,14 @@
       </nav>
       <nav aria-label="Réseaux sociaux">
         <ul class="liste-reset">
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span class="visuellement-cache">
+                (nouvel onglet)
+              </span>
+            </a>
+          </li>
           <li>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
               Instagram

@@ -5,6 +5,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b3a">
     <meta name="description" content="Accueil Althéa Systems : matériel médical, diagnostic, soins et laboratoire.">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
@@ -41,7 +42,7 @@
       <nav class="menu" id="menu-principal" aria-label="Menu principal">
         <ul class="liste-reset">
           <li>
-            <a href="index.html">
+            <a href="index.html" aria-current="page">
               Accueil
             </a>
           </li>
@@ -53,6 +54,16 @@
           <li>
             <a href="categorie.html">
               Diagnostic
+            </a>
+          </li>
+          <li>
+            <a href="index.html#cgu">
+              CGU
+            </a>
+          </li>
+          <li>
+            <a href="index.html#mentions">
+              Mentions légales
             </a>
           </li>
           <li>
@@ -76,11 +87,13 @@
             </a>
           </li>
         </ul>
-        <ul class="langues liste-reset" aria-label="Choisir une langue">
-          <li><a href="index.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
-          <li><a href="en/index.html" lang="en" hreflang="en">English</a></li>
-          <li><a href="ar/index.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
-        </ul>
+        <nav class="langues" aria-label="Choisir une langue">
+          <ul class="liste-reset">
+            <li><a href="index.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+            <li><a href="index.html?lang=en" lang="en" hreflang="en">English</a></li>
+            <li><a href="index.html?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+        </nav>
       </nav>
     </header>
     <main id="contenu" class="page">
@@ -148,9 +161,13 @@
           <button class="suivant" type="button" aria-controls="une-defile">Suivant</button>
         </div>
       </section>
+      <p id="presentation" class="texte-fixe">
+        Althéa Systems vend du matériel médical aux professionnels de santé.
+        On y trouve des produits pour le diagnostic, les soins et le laboratoire.
+      </p>
 
-      <section class="categories">
-        <h2>
+      <section class="categories" aria-labelledby="titre-categories">
+        <h2 id="titre-categories">
           Nos catégories
         </h2>
         <ul class="liste-reset">
@@ -175,14 +192,14 @@
           <li>
             <a href="categorie.html">
               <img src="img/categorie-consommables.svg" alt="" width="400" height="300">
-              Accessoires
+              Consommables
             </a>
           </li>
         </ul>
       </section>
-      <section class="top-produits">
-        <h2>
-          Top produits
+      <section class="top-produits" aria-labelledby="titre-top">
+        <h2 id="titre-top">
+          Les Top Produits du moment
         </h2>
         <ul class="produits liste-reset">
           <li>
@@ -194,7 +211,7 @@
                 </a>
               </h3>
               <p class="prix">
-                4 990 € HT
+                <data value="4990">4990,00 €</data>
               </p>
               <p class="stock">
                 En stock
@@ -210,7 +227,7 @@
                 </a>
               </h3>
               <p class="prix">
-                1 290 € HT
+                <data value="1290">1290,00 €</data>
               </p>
               <p class="stock">
                 En stock
@@ -226,7 +243,7 @@
                 </a>
               </h3>
               <p class="prix">
-                590 € HT
+                <data value="590">590,00 €</data>
               </p>
               <p class="stock">
                 En stock
@@ -242,7 +259,7 @@
                 </a>
               </h3>
               <p class="prix">
-                49 € HT
+                <data value="49">49,00 €</data>
               </p>
               <p class="stock stock-rupture">
                 En rupture de stock
@@ -250,15 +267,6 @@
             </article>
           </li>
         </ul>
-      </section>
-      <section id="presentation">
-        <h2>
-          Althéa Systems
-        </h2>
-        <p>
-          Althéa Systems vend du matériel médical aux professionnels de santé.
-          On y trouve des produits pour le diagnostic, les soins et le laboratoire.
-        </p>
       </section>
 
     </main>
@@ -288,6 +296,14 @@
       </nav>
       <nav aria-label="Réseaux sociaux">
         <ul class="liste-reset">
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span class="visuellement-cache">
+                (nouvel onglet)
+              </span>
+            </a>
+          </li>
           <li>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
               Instagram

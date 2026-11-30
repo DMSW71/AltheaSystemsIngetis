@@ -21,7 +21,7 @@ export function afficherPanier() {
     nom.textContent = produit.nom;
 
     const prix = document.createElement('p');
-    prix.textContent = 'Prix : ' + produit.prixAffiche;
+    prix.textContent = 'Prix unitaire : ' + formaterPrix(produit.prix);
 
     const label = document.createElement('label');
     const champ = document.createElement('input');
@@ -63,8 +63,19 @@ export function initialiserPanier() {
     const ligne = champ && champ.closest('li');
     if (!ligne) return;
 
-    changerQuantite(ligne.dataset.id, Number(champ.value));
+    const message = document.querySelector('#message-panier');
+    // Un champ vide donnerait Number('') = 0 : on le refuse au lieu de supprimer la ligne.
+    const texte = champ.value.trim();
+    const accepte = texte !== '' && changerQuantite(ligne.dataset.id, Number(texte));
+    if (message) {
+      message.textContent = accepte
+        ? ''
+        : 'Quantité entre 1 et 99. Pour retirer un article, utilisez le bouton Supprimer.';
+    }
     afficherPanier();
+    // La ligne a été redessinée : on remet le focus sur son champ pour ne pas le perdre.
+    const nouveauChamp = document.getElementById('quantite-' + ligne.dataset.id);
+    if (nouveauChamp) nouveauChamp.focus();
   });
 
   liste.addEventListener('click', (event) => {

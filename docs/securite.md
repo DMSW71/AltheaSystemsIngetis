@@ -11,3 +11,18 @@
 ## Test JavaScript (jour 3)
 
 Les noms de produits et les avis sont affichés avec `textContent`. Un nom et un avis contenant une balise HTML servent de test : ils doivent rester du texte. Les avis dont la note n’est pas comprise entre 1 et 5 sont ignorés.
+
+## XSS (jour 3)
+
+**Le risque.** Une faille XSS, c’est un texte qui contient du code (`<img src=x onerror=alert(1)>`) et que la page exécute. Il peut venir d’un nom de produit, d’un avis client ou de l’adresse de la page (XSS « réfléchi »). Sur un vrai site, ce code pourrait voler la session d’un client.
+
+**La règle.** Une donnée s’écrit toujours comme du texte : `textContent`, jamais `innerHTML`. Aucun `innerHTML`, `onclick` ni `style="` dans le projet (recherche VS Code faite le 30/11/2026 : 0 résultat).
+
+| Où | Donnée | Protection |
+|---|---|---|
+| `js/catalogue.js` | nom du produit | `textContent` |
+| `js/avis.js` | auteur et texte de l’avis, note | `textContent`, note gardée seulement si c’est un entier de 1 à 5 |
+| `js/recherche.js` | mot cherché dans l’adresse | `textContent` ; tri et catégories filtrés par liste blanche ; prix lus avec `lireNombre` |
+| `js/panier.js` | panier relu du `localStorage` | lignes vérifiées (produit connu, quantité entière de 1 à 99), doublons fusionnés ; seul l’id et la quantité sont stockés, jamais le prix |
+
+**Les tests.** Le produit piégé ne fait plus partie du vrai catalogue (les clients le voyaient) : il est dans `js/tests.js`, avec un avis piégé. Les tests vérifient que les deux restent du texte. Observé le 30/11/2026 : `recherche.html?q=<img src=x onerror=alert(1)>` affiche le texte, aucune alerte ; `data/avis.json` contient un avis piégé, il s’affiche en texte sur la fiche.
