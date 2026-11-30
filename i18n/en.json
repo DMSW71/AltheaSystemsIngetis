@@ -78,5 +78,16 @@
   "sous-total": "Subtotal: {prix}",
   "quantite-panier": "Quantity between 1 and 99. To remove an item, use the Remove button.",
   "panier-vide": "Your cart is empty.",
-  "total": "Total (incl. VAT):"
+  "total": "Total (incl. VAT):",
+  "logo": "Althéa Systems, home",
+  "pied-legal": "Legal information",
+  "pied-contact": "Contact",
+  "pied-reseaux": "Social media",
+  "a-la-une": "Featured",
+  "carrousel-defiler": "Carousel, scroll to browse",
+  "choisir-diapositive": "Choose a slide",
+  "diapositive": "Slide {n}",
+  "ariane": "Breadcrumb",
+  "pagination": "Pagination",
+  "page": "Page"
 }

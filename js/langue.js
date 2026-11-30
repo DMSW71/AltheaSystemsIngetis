@@ -67,11 +67,16 @@ export async function initialiserLangue() {
   document.documentElement.lang = langue;
   document.documentElement.dir = LANGUES[langue];
   // Les traductions aussi avec textContent.
+  // data-i18n-n : un nombre à insérer (« Diapositive {n} »).
   document.querySelectorAll('[data-i18n]').forEach((element) => {
-    if (Object.hasOwn(dico, element.dataset.i18n)) element.textContent = t(element.dataset.i18n);
+    if (Object.hasOwn(dico, element.dataset.i18n)) element.textContent = t(element.dataset.i18n, { n: element.dataset.i18nN });
   });
+  // Les noms lus par le lecteur d'écran : aria-label et alt.
   document.querySelectorAll('[data-i18n-label]').forEach((element) => {
     if (Object.hasOwn(dico, element.dataset.i18nLabel)) element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+    if (Object.hasOwn(dico, element.dataset.i18nAlt)) element.alt = t(element.dataset.i18nAlt);
   });
   preparerLiensLangue();
 }
