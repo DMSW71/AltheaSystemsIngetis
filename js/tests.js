@@ -6,6 +6,7 @@ import { normaliser, filtrerProduits } from './recherche.js';
 import { nettoyerLignes, calculerTotal, changerQuantite } from './panier.js';
 import { filtrerAvis, creerAvis } from './avis.js';
 import { creerCarte } from './catalogue.js';
+import { produitValide, lireProduits } from './produits.js';
 
 const NOM_PIEGE = 'Gants nitrile <img src="x" onerror="alert(1)">';
 
@@ -58,7 +59,15 @@ export function lancerTests() {
     ['panier : une quantité vide ou 0 est refusée, pas supprimée', changerQuantite('a', Number('')) === false && changerQuantite('a', 0) === false],
     ['avis : seuls ceux du produit, note de 1 à 5', filtrerAvis(avisEssai, 'p1').length === 1],
     ['avis piégé affiché en texte', avisPiege.querySelector('img, script') === null && avisPiege.textContent.includes('<script>')],
-    ['nom de produit piégé affiché en texte', cartePiege.querySelector('h3 img') === null && cartePiege.querySelector('h3').textContent === NOM_PIEGE]
+    ['nom de produit piégé affiché en texte', cartePiege.querySelector('h3 img') === null && cartePiege.querySelector('h3').textContent === NOM_PIEGE],
+    ['produit valide accepté, id et prix invalides refusés', produitValide({ id: 'oxymetre', nom: 'Oxymètre', prix: 34.5, stock: 3 })
+      && !produitValide({ id: 'Oxy Mètre', nom: 'Oxymètre', prix: 34.5, stock: 3 })
+      && !produitValide({ id: 'oxymetre', nom: 'Oxymètre', prix: 'abc', stock: 3 })],
+    ['produits reçus : les invalides sont écartés', lireProduits([{ id: 'a', nom: 'A', prix: 1, stock: 0 }, { id: 'b', nom: '', prix: 1, stock: 0 }, null]).length === 1],
+    ['produits reçus : valeurs par défaut', (() => {
+      const [p] = lireProduits([{ id: 'a', nom: 'A', prix: 1, stock: 2 }]);
+      return p.description === '' && p.caracteristiques.length === 0 && p.prioritaire === false;
+    })()]
   ];
 
   let reussis = 0;

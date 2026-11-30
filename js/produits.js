@@ -1,142 +1,61 @@
-export const produits = [
-  {
-    id: 'tensiometre',
-    nom: 'Tensiomètre électronique de bras OMRON M3 Comfort',
-    prix: 59.90,
-    stock: 0,
-    prioritaire: true,
-    categorie: 'Diagnostic',
-    description: 'Le tensiomètre OMRON M3 Comfort mesure la tension artérielle avec un brassard au bras.',
-    images: ['tensiometre', 'tensiometre-ecran', 'tensiometre-brassard'],
-    caracteristiques: [
-      ['Tour de bras', '22 à 42 cm'],
-      ['Mémoire', '2 utilisateurs, 60 mesures chacun'],
-      ['Alimentation', '4 piles AA'],
-      ['Poids', 'Environ 337 g sans piles']
-    ]
-  },
-  {
-    id: 'analyseur',
-    nom: 'Analyseur hématologie 3-part',
-    prix: 4990,
-    stock: 5,
-    prioritaire: true,
-    categorie: 'Diagnostic',
-    description: 'Un analyseur pour les examens de sang en laboratoire.',
-    images: ['analyseur'],
-    caracteristiques: [['Type', 'Analyseur hématologique'], ['Utilisation', 'Laboratoire'], ['État', 'Neuf'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'chariot',
-    nom: 'Chariot de soins 3 niveaux',
-    prix: 590,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Soins',
-    description: 'Chariot à trois plateaux pour le matériel de soins.',
-    images: ['chariot'],
-    caracteristiques: [['Niveaux', '3 plateaux'], ['Utilisation', 'Soins médicaux'], ['État', 'Neuf'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'microscope',
-    nom: 'Microscope optique binoculaire',
-    prix: 1290,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Diagnostic',
-    description: 'Microscope optique avec deux oculaires.',
-    images: ['microscope'],
-    caracteristiques: [['Type', 'Optique binoculaire'], ['Utilisation', 'Laboratoire'], ['État', 'Neuf'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'cable-ecg',
-    nom: 'Câble ECG 10 fils universel',
-    prix: 49,
-    stock: 0,
-    prioritaire: false,
-    categorie: 'Diagnostic',
-    description: 'Câble ECG avec 10 fils.',
-    images: ['cable-ecg'],
-    caracteristiques: [['Type', 'Câble ECG'], ['Nombre de fils', '10'], ['Utilisation', 'Avec un appareil ECG compatible'], ['Disponibilité', 'En rupture de stock']]
-  },
-  {
-    id: 'batterie-ecg',
-    nom: 'Batterie ECG portable',
-    prix: 89.90,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Accessoires',
-    description: 'Batterie pour un ECG portable.',
-    images: ['batterie-ecg'],
-    caracteristiques: [['Type', 'Batterie'], ['Appareil', 'ECG portable'], ['État', 'Neuf'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'batterie-moniteur',
-    nom: 'Batterie moniteur compatible',
-    prix: 79.90,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Accessoires',
-    description: 'Batterie pour un moniteur compatible.',
-    images: ['batterie-moniteur'],
-    caracteristiques: [['Type', 'Batterie'], ['Appareil', 'Moniteur'], ['État', 'Neuf'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'oxymetre',
-    nom: 'Oxymètre de pouls',
-    prix: 34.50,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Diagnostic',
-    description: 'Oxymètre de pouls compact avec écran numérique.',
-    images: ['oxymetre'],
-    caracteristiques: [['Type', 'Oxymètre de pouls'], ['Affichage', 'Écran numérique'], ['Alimentation', 'Piles'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'stethoscope',
-    nom: 'Stéthoscope Campus',
-    prix: 78,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Diagnostic',
-    description: 'Stéthoscope simple pour les examens courants.',
-    images: ['stethoscope'],
-    caracteristiques: [['Type', 'Stéthoscope'], ['Longueur', '65 cm'], ['Couleur', 'Noir'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'thermometre',
-    nom: 'Thermomètre médical digital',
-    prix: 22.90,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Diagnostic',
-    description: 'Thermomètre médical numérique.',
-    images: ['thermometre'],
-    caracteristiques: [['Type', 'Thermomètre numérique'], ['Affichage', 'Écran numérique'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'compresses',
-    nom: 'Compresses stériles',
-    prix: 7.50,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Consommables',
-    description: 'Compresses stériles pour les soins.',
-    images: ['compresses'],
-    caracteristiques: [['Type', 'Compresses stériles'], ['Conditionnement', 'Paquet'], ['Disponibilité', 'En stock']]
-  },
-  {
-    id: 'masques',
-    nom: 'Masques chirurgicaux',
-    prix: 6.90,
-    stock: 5,
-    prioritaire: false,
-    categorie: 'Consommables',
-    description: 'Masques chirurgicaux à usage unique.',
-    images: ['masques'],
-    caracteristiques: [['Type', 'Masque chirurgical'], ['Usage', 'À usage unique'], ['Disponibilité', 'En stock']]
+// Le catalogue vient de data/produits.json : le tableau est vide au départ, chargerProduits() le remplit.
+// Même nom exporté qu'avant : les autres fichiers n'ont rien à changer.
+export const produits = [];
+
+const ID_VALIDE = /^[a-z0-9-]+$/;
+const nombrePositif = (valeur) => typeof valeur === 'number' && Number.isFinite(valeur) && valeur >= 0;
+
+// Une donnée reçue n'est jamais sûre : un produit invalide est écarté, il ne casse pas la page.
+export const produitValide = (p) =>
+  Boolean(p)
+  && typeof p.id === 'string' && ID_VALIDE.test(p.id)
+  && typeof p.nom === 'string' && p.nom.trim() !== ''
+  && nombrePositif(p.prix)
+  && nombrePositif(p.stock) && Number.isInteger(p.stock);
+
+// Une erreur avec un type (reseau, absent, serveur, format) pour afficher le bon message.
+export const echec = (type, message) => Object.assign(new Error(message), { type });
+
+// Les champs facultatifs reçoivent une valeur par défaut : le reste du code s'y fie sans revérifier.
+const completer = (p) => ({
+  id: p.id,
+  nom: p.nom,
+  prix: p.prix,
+  stock: p.stock,
+  prioritaire: p.prioritaire === true,
+  categorie: typeof p.categorie === 'string' ? p.categorie : '',
+  dateAjout: typeof p.dateAjout === 'string' ? p.dateAjout : '',
+  description: typeof p.description === 'string' ? p.description : '',
+  caracteristiques: Array.isArray(p.caracteristiques)
+    ? p.caracteristiques.filter((texte) => typeof texte === 'string')
+    : [],
+  images: Array.isArray(p.images) ? p.images.filter((nom) => typeof nom === 'string') : []
+});
+
+// Fonction pure : garde les produits valides, complétés. Sert au chargement et aux tests.
+export const lireProduits = (donnees) => donnees.filter(produitValide).map(completer);
+
+export async function chargerProduits(adresse = 'data/produits.json') {
+  let reponse;
+  try {
+    reponse = await fetch(adresse);
+  } catch {
+    throw echec('reseau', 'pas de réseau');
   }
-];
+  if (reponse.status === 404) throw echec('absent', 'fichier absent');
+  if (!reponse.ok) throw echec('serveur', 'erreur du serveur : ' + reponse.status);
+
+  let donnees;
+  try {
+    donnees = await reponse.json();
+  } catch {
+    throw echec('format', 'le fichier n’est pas du JSON');
+  }
+  if (!Array.isArray(donnees)) throw echec('format', 'le fichier ne contient pas un tableau');
+
+  // splice : on remplace le contenu, pas le tableau, que d'autres fichiers ont importé.
+  produits.splice(0, produits.length, ...lireProduits(donnees));
+}
 
 export function trouverProduit(id) {
   return produits.find((produit) => produit.id === id);

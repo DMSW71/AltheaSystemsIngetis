@@ -34,7 +34,8 @@ function charger() {
   }
 }
 
-export const panier = charger();
+// Le panier n'est plus relu à l'import : il vérifie que chaque produit existe, il doit attendre les produits.
+export const panier = [];
 
 export function sauvegarder() {
   try {
@@ -89,4 +90,9 @@ export const calculerTotal = (lignes = panier, trouver = trouverProduit) =>
 
 export function recharger() {
   panier.splice(0, panier.length, ...charger());
+}
+
+// Appelée par main.js une fois les produits chargés.
+export function initialiserPanier() {
+  recharger();
 }
