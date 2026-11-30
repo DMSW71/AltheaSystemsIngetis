@@ -9,7 +9,6 @@ import { chargerAvis } from './avis.js';
 import { ajouter, CLE, recharger, initialiserPanier } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserVuePanier, afficherPanier } from './vue-panier.js';
-import { lancerTests } from './tests.js';
 import { initialiserInscription, initialiserConnexion } from './formulaires.js';
 import { t, tn, initialiserLangue } from './langue.js';
 import { montrerChargement, montrerErreurDonnees } from './chargement.js';
@@ -110,4 +109,8 @@ window.addEventListener('storage', (event) => {
 });
 
 // Les tests travaillent sur des tableaux d'essai : ils ne touchent jamais au vrai panier.
-if (new URLSearchParams(location.search).has('tests')) lancerTests();
+// Les tests seulement en développement : dans le site construit (npm run build), ce code et tests.js disparaissent.
+if (import.meta.env?.DEV && new URLSearchParams(location.search).has('tests')) {
+  const { lancerTests } = await import('./tests.js');
+  lancerTests();
+}
