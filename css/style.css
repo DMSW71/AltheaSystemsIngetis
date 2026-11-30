@@ -429,13 +429,10 @@ section,.fiche-images,.fiche-infos,.fiche-description {
   border:2px dotted var(--alerte);
   cursor:not-allowed
 }
-.caracteristiques dl {
+.caracteristiques ul {
   display:grid;
-  grid-template-columns:minmax(8rem,.8fr) minmax(0,1fr);
-  gap:.4rem .75rem
-}
-.caracteristiques dt {
-  font-weight:bold
+  gap:.4rem;
+  padding-inline-start:1.25rem
 }
 .ariane ol {
   display:flex;
@@ -707,4 +704,40 @@ section,.fiche-images,.fiche-infos,.fiche-description {
 #lignes-panier input {
   min-height:var(--cible);
   max-width:7rem
+}
+
+/* Chargement du catalogue et erreur des données (jour 4) */
+.etat-chargement {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin-block:var(--espace);
+  font-weight:bold
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Le rond qui tourne seulement si « moins d'animations » n'est pas demandé : sinon, le texte suffit */
+  .etat-chargement::before {
+    width:1.25rem;
+    height:1.25rem;
+    content:"";
+    border:3px solid var(--bordure);
+    border-block-start-color:var(--primaire);
+    border-radius:50%;
+    animation:tourner .8s linear infinite
+  }
+  @keyframes tourner {
+    to { transform:rotate(1turn) }
+  }
+}
+.alerte-site {
+  display:grid;
+  justify-items:start;
+  gap:.75rem;
+  margin-block:var(--espace);
+  padding:var(--espace);
+  color:var(--texte);
+  background:var(--surface);
+  border:2px solid var(--alerte);
+  border-inline-start-width:.5rem;
+  border-radius:var(--rayon)
 }

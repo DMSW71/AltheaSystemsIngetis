@@ -1,4 +1,4 @@
-import { trouverProduit } from './produits.js';
+import { produits, trouverProduit } from './produits.js';
 import { ajouter } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { formaterPrix } from './outils.js';
@@ -32,7 +32,8 @@ export function initialiserFiche() {
   const idUrl = new URLSearchParams(location.search).get('produit');
   const produit = trouverProduit(idUrl || fiche.dataset.id);
   if (!produit) {
-    afficherIntrouvable(fiche);
+    // Catalogue vide = échec du chargement, déjà annoncé : on s'arrête sans dire « introuvable ».
+    if (produits.length > 0) afficherIntrouvable(fiche);
     return;
   }
 
@@ -76,12 +77,10 @@ export function initialiserFiche() {
 
   const listeCaracteristiques = document.querySelector('#liste-caracteristiques');
   listeCaracteristiques.replaceChildren();
-  produit.caracteristiques.forEach(([nom, valeur]) => {
-    const terme = document.createElement('dt');
-    const definition = document.createElement('dd');
-    terme.textContent = nom;
-    definition.textContent = valeur;
-    listeCaracteristiques.append(terme, definition);
+  produit.caracteristiques.forEach((texte) => {
+    const ligne = document.createElement('li');
+    ligne.textContent = texte;
+    listeCaracteristiques.append(ligne);
   });
 
   const formulaire = document.querySelector('.achat');

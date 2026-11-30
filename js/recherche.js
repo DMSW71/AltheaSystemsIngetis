@@ -12,11 +12,11 @@ export const lireNombre = (texte, parDefaut) => {
   return Number.isFinite(nombre) && nombre >= 0 ? nombre : parDefaut;
 };
 
-export const CATEGORIES = ['Diagnostic', 'Soins', 'Accessoires', 'Consommables'];
+export const CATEGORIES = ['diagnostic', 'soins', 'mobilier', 'consommables'];
 
 const contientCaracteristique = (produit, texte) =>
-  !texte || (produit.caracteristiques ?? []).some(([nom, valeur]) =>
-    normaliser(nom + ' ' + valeur).includes(normaliser(texte)));
+  !texte || produit.caracteristiques.some((caracteristique) =>
+    normaliser(caracteristique).includes(normaliser(texte)));
 
 export const filtrerProduits = (
   liste,

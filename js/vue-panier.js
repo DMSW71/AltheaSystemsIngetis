@@ -52,7 +52,7 @@ export function afficherPanier() {
   mettreAJourIcone();
 }
 
-export function initialiserPanier() {
+export function initialiserVuePanier() {
   const liste = document.querySelector('#lignes-panier');
   if (!liste) return;
 

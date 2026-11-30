@@ -1,4 +1,4 @@
-import { produits } from './produits.js';
+import { produits, chargerProduits } from './produits.js';
 import { lireTri, trierPar } from './tri.js';
 import { afficherCatalogue } from './catalogue.js';
 import { initialiserMenu } from './menu.js';
@@ -6,15 +6,29 @@ import { initialiserCarrousel } from './carrousel.js';
 import { initialiserRecherche } from './recherche.js';
 import { initialiserFiche } from './fiche.js';
 import { chargerAvis } from './avis.js';
-import { ajouter, CLE, recharger } from './panier.js';
+import { ajouter, CLE, recharger, initialiserPanier } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
-import { initialiserPanier, afficherPanier } from './vue-panier.js';
+import { initialiserVuePanier, afficherPanier } from './vue-panier.js';
 import { lancerTests } from './tests.js';
 import { initialiserCompte } from './compte.js';
 import { pluriel } from './outils.js';
+import { montrerChargement, montrerErreurDonnees } from './chargement.js';
 
+// Le menu et le carrousel n'ont pas besoin des données : ils marchent pendant le chargement.
 initialiserMenu();
 initialiserCarrousel();
+
+// Les données d'abord (await dans un module : la suite attend), puis tout ce qui en a besoin.
+const fin = montrerChargement();
+try {
+  await chargerProduits();
+} catch (erreur) {
+  console.error(erreur); // le détail technique pour la console
+  montrerErreurDonnees(erreur); // un message clair pour le client
+} finally {
+  fin();
+}
+initialiserPanier();
 
 const listeCategorie = document.querySelector('#liste-produits');
 const listeCatalogue = document.querySelector('#liste-catalogue');
@@ -31,7 +45,7 @@ if (listeCategorie) {
   if (choixTri) choixTri.value = triCourant;
 
   const diagnostic = produits.filter((produit) =>
-    produit.categorie === 'Diagnostic'
+    produit.categorie === 'diagnostic'
   );
 
   const rafraichir = () => {
@@ -64,7 +78,7 @@ initialiserRecherche();
 initialiserFiche();
 chargerAvis();
 
-initialiserPanier();
+initialiserVuePanier();
 initialiserCompte();
 
 document.querySelectorAll('#liste-produits, #liste-catalogue, #resultats-produits')

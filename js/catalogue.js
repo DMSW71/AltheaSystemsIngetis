@@ -6,7 +6,8 @@ export function creerCarte({ id, nom, prix, stock, images }) {
   article.className = 'produit';
 
   const image = document.createElement('img');
-  image.src = 'img/' + images[0] + '.svg';
+  // Produit sans image : une illustration générique plutôt qu'une image cassée.
+  image.src = 'img/' + (images[0] ?? 'categorie-diagnostic') + '.svg';
   image.alt = 'Illustration : ' + nom;
   image.width = 400;
   image.height = 300;
