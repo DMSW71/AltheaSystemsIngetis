@@ -10,7 +10,7 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
-    <title>
+    <title data-i18n="titre-page-categorie">
       Diagnostic - Althéa Systems
     </title>
       <script type="module" src="js/main.js"></script>
@@ -104,34 +104,34 @@
               Accueil
             </a>
           </li>
-          <li aria-current="page">
+          <li aria-current="page" data-i18n="nav-diagnostic">
             Diagnostic
           </li>
         </ol>
       </nav>
       <section class="bandeau">
         <img src="img/diagnostic.jpg" alt="" width="720" height="405">
-        <h1>
+        <h1 data-i18n="nav-diagnostic">
           Diagnostic
         </h1>
       </section>
-      <p>
+      <p data-i18n="categorie-intro">
         Appareils et accessoires de diagnostic.
       </p>
       <section>
-        <h2>
+        <h2 data-i18n="titre-produits-categorie">
           Les produits de la catégorie
         </h2>
         <div class="filtre">
           <label class="filtre-case">
             <input id="dispo-seulement" type="checkbox">
-            Disponibles seulement
+            <span data-i18n="dispo-seulement">Disponibles seulement</span>
           </label>
-          <label for="choix-tri">Trier par</label>
+          <label for="choix-tri" data-i18n="trier-par">Trier par</label>
           <select id="choix-tri">
-            <option value="recommande">Recommandé</option>
-            <option value="prix-croissant">Prix croissant</option>
-            <option value="prix-decroissant">Prix décroissant</option>
+            <option value="recommande" data-i18n="tri-recommande">Recommandé</option>
+            <option value="prix-croissant" data-i18n="tri-prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant" data-i18n="tri-prix-decroissant">Prix décroissant</option>
           </select>
           <p id="nb-produits" aria-live="polite"></p>
         </div>
@@ -167,7 +167,7 @@
             </a>
           </li>
           <li>
-            <a href="categorie.html?page=2">
+            <a href="categorie.html?page=2" data-i18n="suivant">
               Suivant
             </a>
           </li>

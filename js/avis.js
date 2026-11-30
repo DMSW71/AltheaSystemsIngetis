@@ -33,7 +33,12 @@ export async function chargerAvis() {
   const fiche = document.querySelector('.fiche');
   const etat = document.querySelector('#etat-avis');
   const liste = document.querySelector('#liste-avis');
-  if (!fiche || !etat || !liste || !fiche.dataset.id) return;
+  if (!fiche || !etat || !liste) return;
+  // Produit introuvable : pas d'avis à charger, on ne laisse pas « Chargement des avis… ».
+  if (!fiche.dataset.id) {
+    etat.textContent = t('avis-aucun');
+    return;
+  }
 
   try {
     const reponse = await fetch('data/avis.json');

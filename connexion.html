@@ -10,7 +10,7 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
-    <title>
+    <title data-i18n="titre-page-connexion">
       Se connecter - Althéa Systems
     </title>
       <script type="module" src="js/main.js"></script>
@@ -97,20 +97,20 @@
       </nav>
     </header>
     <main id="contenu" class="page">
-      <h1>
+      <h1 data-i18n="nav-connexion">
         Se connecter
       </h1>
       <form class="formulaire" action="connexion.html" method="post">
         <div class="resume-erreurs" tabindex="-1" hidden></div>
         <p>
-          <label for="email">
+          <label for="email" data-i18n="label-email">
             Adresse e-mail (obligatoire)
           </label>
           <input id="email" name="email" type="email" autocomplete="email" aria-describedby="erreur-email" required>
           <span class="erreur" id="erreur-email"></span>
         </p>
         <p>
-          <label for="mdp">
+          <label for="mdp" data-i18n="label-mdp">
             Mot de passe (obligatoire)
           </label>
           <input id="mdp" name="mdp" type="password" autocomplete="current-password" aria-describedby="erreur-mdp" required>
@@ -121,12 +121,12 @@
             Mot de passe oublié ?
           </a>
         </p>
-        <button class="btn" type="submit">
+        <button class="btn" type="submit" data-i18n="nav-connexion">
           Se connecter
         </button>
         <p id="message-connexion" class="message-connexion" aria-live="polite"></p>
         <p>
-          <a href="inscription.html">
+          <a href="inscription.html" data-i18n="creer-compte">
             Créer un compte
           </a>
         </p>

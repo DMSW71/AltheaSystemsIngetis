@@ -125,10 +125,10 @@
           <h1 id="nom-produit">
             Tensiomètre électronique de bras
           </h1>
-          <h2>
+          <h2 data-i18n="photos-produit">
             Photos du produit
           </h2>
-          <ul id="galerie-produit" class="defile galerie liste-reset" tabindex="0" aria-label="Photos du produit, à faire défiler">
+          <ul id="galerie-produit" class="defile galerie liste-reset" tabindex="0" aria-label="Photos du produit, à faire défiler" data-i18n-label="galerie-defiler">
             <li>
               <img src="img/tensiometre.svg" alt="Tensiomètre avec brassard" width="600" height="450">
             </li>
@@ -145,17 +145,17 @@
             <data id="prix-produit" value="89.9">
               89,90 €
             </data>
-            TTC
+            <span data-i18n="ttc">TTC</span>
           </p>
           <p class="stock stock-rupture" id="etat-stock">
             Disponibilité : en rupture de stock.
           </p>
           <form class="achat" action="panier.html" method="get">
-            <label for="quantite">
+            <label for="quantite" data-i18n="quantite">
               Quantité
             </label>
             <input id="quantite" name="quantite" type="number" min="1" max="10" value="1" disabled>
-            <button class="btn" type="submit" disabled>
+            <button class="btn" type="submit" disabled data-i18n="rupture">
               En rupture de stock
             </button>
             <p class="message-achat" aria-live="polite"></p>
@@ -166,7 +166,7 @@
             Tensiomètre automatique pour cabinet et visite à domicile. Mesure en 30 secondes, détection des battements irréguliers.
           </p>
           <section class="caracteristiques">
-            <h2>
+            <h2 data-i18n="titre-caracteristiques">
               Caractéristiques techniques
             </h2>
             <ul id="liste-caracteristiques">
@@ -176,108 +176,109 @@
             </ul>
           </section>
           <section class="tailles">
-            <h2>
+            <h2 data-i18n="titre-tailles">
               Choisir la taille du brassard
             </h2>
-            <p>
+            <p data-i18n="aide-tailles">
               Mesurez le tour du bras à l’endroit indiqué dans la notice de l’appareil.
             </p>
-            <div class="defile-tableau" role="region" tabindex="0" aria-labelledby="titre-tailles">
+            <section class="defile-tableau" tabindex="0" aria-labelledby="titre-tailles">
+              <h3 id="titre-tailles" data-i18n="caption-tailles">Tailles de brassard</h3>
               <table class="formats">
-                <caption id="titre-tailles">
+                <caption class="visuellement-cache" data-i18n="caption-tailles">
                   Tailles de brassard
                 </caption>
                 <thead>
                   <tr>
-                    <th scope="col">
+                    <th scope="col" data-i18n="col-taille">
                       Taille
                     </th>
-                    <th scope="col">
+                    <th scope="col" data-i18n="col-tour">
                       Tour de bras
                     </th>
-                    <th scope="col">
+                    <th scope="col" data-i18n="col-pour-qui">
                       Pour qui
                     </th>
-                    <th scope="col">
+                    <th scope="col" data-i18n="col-reference">
                       Référence
                     </th>
-                    <th scope="col">
+                    <th scope="col" data-i18n="col-fourni">
                       Fourni
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">
+                    <th scope="row" data-i18n="taille-petit">
                       Petit
                     </th>
                     <td>
                       17–22 cm
                     </td>
-                    <td>
+                    <td data-i18n="pour-petit">
                       Petit bras
                     </td>
                     <td>
                       22 cm
                     </td>
-                    <td>Non</td>
+                    <td data-i18n="non">Non</td>
                   </tr>
                   <tr>
-                    <th scope="row">
+                    <th scope="row" data-i18n="taille-standard">
                       Standard
                     </th>
                     <td>
                       22–42 cm
                     </td>
-                    <td>
+                    <td data-i18n="pour-adulte">
                       Adulte
                     </td>
                     <td>
                       42 cm
                     </td>
-                    <td>Oui
-                      <span class="visuellement-cache">, cette taille est fournie avec le tensiomètre.</span>
+                    <td><span data-i18n="oui">Oui</span>
+                      <span class="visuellement-cache" data-i18n="taille-fournie">, cette taille est fournie avec le tensiomètre.</span>
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row">
+                    <th scope="row" data-i18n="taille-grand">
                       Grand
                     </th>
                     <td>
                       32–52 cm
                     </td>
-                    <td>
+                    <td data-i18n="pour-grand">
                       Grand bras
                     </td>
                     <td>
                       52 cm
                     </td>
-                    <td>Non</td>
+                    <td data-i18n="non">Non</td>
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </section>
           </section>
         </div>
       </article>
       <section class="avis" aria-labelledby="titre-avis">
-        <h2 id="titre-avis">
+        <h2 id="titre-avis" data-i18n="titre-avis">
           Avis clients
         </h2>
-        <p id="etat-avis" aria-live="polite">
+        <p id="etat-avis" aria-live="polite" data-i18n="chargement-avis">
           Chargement des avis…
         </p>
         <ul id="liste-avis" class="avis-liste liste-reset"></ul>
       </section>
       <section class="top-produits similaires" aria-labelledby="titre-similaires">
-        <h2 id="titre-similaires">Produits similaires</h2>
+        <h2 id="titre-similaires" data-i18n="titre-similaires">Produits similaires</h2>
         <ul class="produits liste-reset">
-          <li><article class="produit"><a href="produit.html?produit=poignet"><img src="img/tensiometre-ecran.svg" alt="" width="400" height="300"><h3>Tensiomètre de poignet</h3></a><p class="prix">49,90 €</p><p class="stock">En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=stethoscope"><img src="img/stethoscope.svg" alt="" width="400" height="300"><h3>Stéthoscope double pavillon</h3></a><p class="prix">64,00 €</p><p class="stock">En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=oxymetre"><img src="img/oxymetre.svg" alt="" width="400" height="300"><h3>Oxymètre de pouls au doigt</h3></a><p class="prix">34,50 €</p><p class="stock">En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=thermometre"><img src="img/thermometre.svg" alt="" width="400" height="300"><h3>Thermomètre frontal sans contact</h3></a><p class="prix">42,00 €</p><p class="stock">En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=otoscope"><img src="img/categorie-diagnostic.svg" alt="" width="400" height="300"><h3>Otoscope à LED</h3></a><p class="prix">78,00 €</p><p class="stock">En stock</p></article></li>
-          <li><article class="produit"><a href="produit.html?produit=brassard"><img src="img/tensiometre-brassard.svg" alt="" width="400" height="300"><h3>Brassard grande taille 32-52 cm</h3></a><p class="prix">24,00 €</p><p class="stock stock-rupture">En rupture de stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=poignet"><img src="img/tensiometre-ecran.svg" alt="" width="400" height="300"><h3>Tensiomètre de poignet</h3></a><p class="prix">49,90 €</p><p class="stock" data-i18n="en-stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=stethoscope"><img src="img/stethoscope.svg" alt="" width="400" height="300"><h3>Stéthoscope double pavillon</h3></a><p class="prix">64,00 €</p><p class="stock" data-i18n="en-stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=oxymetre"><img src="img/oxymetre.svg" alt="" width="400" height="300"><h3>Oxymètre de pouls au doigt</h3></a><p class="prix">34,50 €</p><p class="stock" data-i18n="en-stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=thermometre"><img src="img/thermometre.svg" alt="" width="400" height="300"><h3>Thermomètre frontal sans contact</h3></a><p class="prix">42,00 €</p><p class="stock" data-i18n="en-stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=otoscope"><img src="img/categorie-diagnostic.svg" alt="" width="400" height="300"><h3>Otoscope à LED</h3></a><p class="prix">78,00 €</p><p class="stock" data-i18n="en-stock">En stock</p></article></li>
+          <li><article class="produit"><a href="produit.html?produit=brassard"><img src="img/tensiometre-brassard.svg" alt="" width="400" height="300"><h3>Brassard grande taille 32-52 cm</h3></a><p class="prix">24,00 €</p><p class="stock stock-rupture" data-i18n="rupture">En rupture de stock</p></article></li>
         </ul>
       </section>
 

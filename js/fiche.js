@@ -71,7 +71,7 @@ export function initialiserFiche() {
 
     li.hidden = false;
     image.src = 'img/' + nomImage + '.svg';
-    image.alt = produit.nom + ', vue ' + (index + 1);
+    image.alt = t('photo-vue', { nom: produit.nom, n: index + 1 });
   });
 
   const listeCaracteristiques = document.querySelector('#liste-caracteristiques');
