@@ -494,8 +494,25 @@ section,.fiche-images,.fiche-infos,.fiche-description {
   border:1px solid var(--bordure);
   border-radius:.25rem
 }
+/* Case à cocher : la case et son label sur une ligne de 44 px, toute la ligne se touche */
+.formulaire p:has(> input[type=checkbox]) {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  min-height:var(--cible)
+}
 .formulaire input[type=checkbox] {
-  width:auto;
+  flex:none;
+  width:1.5rem;
+  height:1.5rem;
+  min-height:0
+}
+.formulaire p:has(> input[type=checkbox]) label {
+  flex:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0 .3em;
   min-height:var(--cible)
 }
 .formulaire input:user-invalid {
