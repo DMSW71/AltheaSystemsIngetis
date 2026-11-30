@@ -15,15 +15,15 @@
 |---:|---|---|
 | 1 | Titre | « Le matériel qui prend soin de votre pratique. » |
 | 2 | Carrousel | 3 images avec une phrase et un lien |
-| 3 | Catégories | 4 catégories avec une image |
-| 4 | Produits | 4 cartes avec le prix et le stock |
-| 5 | Présentation | 2 phrases pour présenter le site |
+| 3 | Présentation | 2 phrases pour présenter le site (`p.texte-fixe`) |
+| 4 | Catégories | 4 catégories avec une image |
+| 5 | Top Produits | 4 cartes avec le prix et le stock |
 
 ## Fiche produit (`produit.html`)
 
 Le fil d’Ariane, le nom du produit, les photos, le prix, le stock, la quantité, les caractéristiques, les avis et 6 produits similaires.
 
-À l’accueil, les catégories et les produits sont affichés avant la présentation d’Althéa Systems, placée en bas de page.
+À l’accueil, la présentation d’Althéa Systems est placée juste sous le carrousel, comme dans le plan du TP 1.
 
 ## Éléments repris sur plusieurs pages
 

@@ -5,6 +5,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b3a">
     <meta name="description" content="Recherchez par produit, prix et catégorie.">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/variables.css">
@@ -56,6 +57,16 @@
             </a>
           </li>
           <li>
+            <a href="index.html#cgu">
+              CGU
+            </a>
+          </li>
+          <li>
+            <a href="index.html#mentions">
+              Mentions légales
+            </a>
+          </li>
+          <li>
             <a href="index.html#contact">
               Contact
             </a>
@@ -76,11 +87,13 @@
             </a>
           </li>
         </ul>
-        <ul class="langues liste-reset" aria-label="Choisir une langue">
-          <li><a href="recherche.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
-          <li><a href="en/recherche.html" lang="en" hreflang="en">English</a></li>
-          <li><a href="ar/recherche.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
-        </ul>
+        <nav class="langues" aria-label="Choisir une langue">
+          <ul class="liste-reset">
+            <li><a href="recherche.html" lang="fr" hreflang="fr" aria-current="true">Français</a></li>
+            <li><a href="recherche.html?lang=en" lang="en" hreflang="en">English</a></li>
+            <li><a href="recherche.html?lang=ar" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          </ul>
+        </nav>
       </nav>
     </header>
     <main id="contenu" class="page">
@@ -88,15 +101,30 @@
         Rechercher un produit
       </h1>
       <div class="recherche-avancee">
-        <form class="filtres" action="recherche.html" method="get">
+        <form class="facettes" action="recherche.html" method="get">
           <p>
             <label for="titre">Nom du produit</label>
             <input id="titre" name="titre" type="search">
+          </p>
+          <p>
+            <label for="description">Description</label>
+            <input id="description" name="description" type="search">
+          </p>
+          <p>
+            <label for="caracteristique">Caractéristique</label>
+            <input id="caracteristique" name="caracteristique" type="search">
           </p>
           <fieldset>
             <legend>Prix en euros</legend>
             <p><label for="prixMin">Minimum</label><input id="prixMin" name="prixMin" type="number" min="0"></p>
             <p><label for="prixMax">Maximum</label><input id="prixMax" name="prixMax" type="number" min="0"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Catégories</legend>
+            <p><input id="cat-diagnostic" name="categorie[]" value="Diagnostic" type="checkbox"><label for="cat-diagnostic">Diagnostic</label></p>
+            <p><input id="cat-soins" name="categorie[]" value="Soins" type="checkbox"><label for="cat-soins">Soins</label></p>
+            <p><input id="cat-accessoires" name="categorie[]" value="Accessoires" type="checkbox"><label for="cat-accessoires">Accessoires</label></p>
+            <p><input id="cat-consommables" name="categorie[]" value="Consommables" type="checkbox"><label for="cat-consommables">Consommables</label></p>
           </fieldset>
           <p>
             <input id="disponible" name="disponible" value="oui" type="checkbox">
@@ -108,6 +136,8 @@
               <option value="recommande">Recommandé</option>
               <option value="prix-croissant">Prix croissant</option>
               <option value="prix-decroissant">Prix décroissant</option>
+              <option value="nouveaute">Nouveauté</option>
+              <option value="disponibilite">Disponibilité</option>
             </select>
           </p>
           <button class="btn" type="submit">Rechercher</button>
@@ -119,9 +149,9 @@
           <ul id="resultats-produits" class="produits liste-reset"></ul>
           <nav class="pagination" aria-label="Pages de résultats">
             <ul class="liste-reset">
-              <li><a href="recherche.html?page=1" aria-current="page">1</a></li>
-              <li><a href="recherche.html?page=2">2</a></li>
-              <li><a href="recherche.html?page=3">3</a></li>
+              <li><a href="recherche.html?page=1" aria-current="page"><span class="visuellement-cache">Page </span>1</a></li>
+              <li><a href="recherche.html?page=2"><span class="visuellement-cache">Page </span>2</a></li>
+              <li><a href="recherche.html?page=3"><span class="visuellement-cache">Page </span>3</a></li>
               <li><a href="recherche.html?page=2">Suivant</a></li>
             </ul>
           </nav>
@@ -154,6 +184,14 @@
       </nav>
       <nav aria-label="Réseaux sociaux">
         <ul class="liste-reset">
+          <li>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span class="visuellement-cache">
+                (nouvel onglet)
+              </span>
+            </a>
+          </li>
           <li>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
               Instagram

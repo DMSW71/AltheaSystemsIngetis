@@ -6,10 +6,12 @@ import { initialiserCarrousel } from './carrousel.js';
 import { initialiserRecherche } from './recherche.js';
 import { initialiserFiche } from './fiche.js';
 import { chargerAvis } from './avis.js';
-import { panier, ajouter, CLE, recharger } from './panier.js';
+import { ajouter, CLE, recharger } from './panier.js';
 import { mettreAJourIcone } from './icone-panier.js';
 import { initialiserPanier, afficherPanier } from './vue-panier.js';
 import { lancerTests } from './tests.js';
+import { initialiserCompte } from './compte.js';
+import { pluriel } from './outils.js';
 
 initialiserMenu();
 initialiserCarrousel();
@@ -40,7 +42,7 @@ if (listeCategorie) {
     const tries = trierPar(visibles, triCourant);
     afficherCatalogue(listeCategorie, tries);
     if (nombreProduits) {
-      nombreProduits.textContent = tries.length + ' produits';
+      nombreProduits.textContent = pluriel(tries.length, 'produit');
     }
   };
 
@@ -62,12 +64,8 @@ initialiserRecherche();
 initialiserFiche();
 chargerAvis();
 
-const params = new URLSearchParams(location.search);
-if (document.querySelector('#lignes-panier') && params.has('tests') && panier.length === 0) {
-  ajouter('analyseur');
-  ajouter('oxymetre');
-}
 initialiserPanier();
+initialiserCompte();
 
 document.querySelectorAll('#liste-produits, #liste-catalogue, #resultats-produits')
   .forEach((liste) => {
@@ -93,16 +91,5 @@ window.addEventListener('storage', (event) => {
   if (document.querySelector('#lignes-panier')) afficherPanier();
 });
 
-const mdp = document.querySelector('#nouveau-mdp');
-const confirmation = document.querySelector('#confirmation');
-if (mdp && confirmation) {
-  const verifierMotsDePasse = () => {
-    confirmation.setCustomValidity(
-      mdp.value === confirmation.value ? '' : 'Les mots de passe doivent être identiques.'
-    );
-  };
-  mdp.addEventListener('input', verifierMotsDePasse);
-  confirmation.addEventListener('input', verifierMotsDePasse);
-}
-
-if (params.has('tests')) lancerTests();
+// Les tests travaillent sur des tableaux d'essai : ils ne touchent jamais au vrai panier.
+if (new URLSearchParams(location.search).has('tests')) lancerTests();
